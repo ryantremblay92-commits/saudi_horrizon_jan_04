@@ -7,6 +7,16 @@ import { Register } from "./pages/Register"
 import { ProtectedRoute } from "./components/ProtectedRoute"
 import { Layout } from "./components/Layout"
 import { BlankPage } from "./pages/BlankPage"
+import { Home } from "./pages/Home"
+import { Products } from "./pages/Products"
+import { ProductDetail } from "./pages/ProductDetail"
+import { MachineryPage } from "./pages/Machinery"
+import { MachineryDetail } from "./pages/MachineryDetail"
+import { Cart } from "./pages/Cart"
+import { Checkout } from "./pages/Checkout"
+import { News } from "./pages/News"
+import { Contact } from "./pages/Contact"
+import { About } from "./pages/About"
 
 function App() {
   return (
@@ -16,7 +26,16 @@ function App() {
         <Routes>
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
-          <Route path="/" element={<ProtectedRoute> <Layout /> </ProtectedRoute>} />
+          <Route path="/" element={<ProtectedRoute> <Layout><Home /></Layout> </ProtectedRoute>} />
+          <Route path="/products" element={<ProtectedRoute> <Layout><Products /></Layout> </ProtectedRoute>} />
+          <Route path="/products/:id" element={<ProtectedRoute> <Layout><ProductDetail /></Layout> </ProtectedRoute>} />
+          <Route path="/machinery" element={<ProtectedRoute> <Layout><MachineryPage /></Layout> </ProtectedRoute>} />
+          <Route path="/machinery/:id" element={<ProtectedRoute> <Layout><MachineryDetail /></Layout> </ProtectedRoute>} />
+          <Route path="/cart" element={<ProtectedRoute> <Layout><Cart /></Layout> </ProtectedRoute>} />
+          <Route path="/checkout" element={<ProtectedRoute> <Layout><Checkout /></Layout> </ProtectedRoute>} />
+          <Route path="/news" element={<ProtectedRoute> <Layout><News /></Layout> </ProtectedRoute>} />
+          <Route path="/contact" element={<ProtectedRoute> <Layout><Contact /></Layout> </ProtectedRoute>} />
+          <Route path="/about" element={<ProtectedRoute> <Layout><About /></Layout> </ProtectedRoute>} />
           <Route path="*" element={<BlankPage />} />
         </Routes>
       </Router>
