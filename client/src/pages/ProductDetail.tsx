@@ -110,11 +110,10 @@ export const ProductDetail: React.FC = () => {
                 <button
                   key={idx}
                   onClick={() => setSelectedImage(idx)}
-                  className={`w-20 h-20 rounded-lg overflow-hidden border-2 transition-all ${
-                    selectedImage === idx
+                  className={`w-20 h-20 rounded-lg overflow-hidden border-2 transition-all ${selectedImage === idx
                       ? 'border-blue-600'
                       : 'border-slate-200 hover:border-slate-300'
-                  }`}
+                    }`}
                 >
                   <img
                     src={image}
@@ -135,8 +134,12 @@ export const ProductDetail: React.FC = () => {
                   <span className="text-lg font-semibold">{product.rating}</span>
                   <span className="text-sm text-muted-foreground">({product.reviews} reviews)</span>
                 </div>
-                {product.inStock && (
-                  <Badge className="bg-green-500">In Stock</Badge>
+                {product.stock > 0 ? (
+                  <Badge className={product.stock > 10 ? 'bg-green-500' : 'bg-yellow-500'}>
+                    {product.stock > 10 ? 'In Stock' : 'Low Stock'} ({product.stock} available)
+                  </Badge>
+                ) : (
+                  <Badge className="bg-red-500">Out of Stock</Badge>
                 )}
               </div>
               <p className="text-slate-600">{product.description}</p>
