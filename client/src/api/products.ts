@@ -1,8 +1,3 @@
-// Description: Get all products with filtering
-// Endpoint: GET /api/products
-// Request: { category?: string, brand?: string, priceMin?: number, priceMax?: number, search?: string }
-// Response: { products: Array<Product>, total: number }
-
 export interface Product {
   _id: string;
   name: string;
@@ -23,136 +18,9 @@ export interface Product {
   oemCode: string;
 }
 
-const mockProducts: Product[] = [
-  {
-    _id: '1',
-    name: 'Hydraulic Pump Assembly',
-    sku: 'HPA-001',
-    brand: 'CAT',
-    category: 'Spare Parts',
-    subcategory: 'Hydraulic',
-    price: 2500,
-    image: 'https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?w=400&h=400&fit=crop',
-    images: [
-      'https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?w=400&h=400&fit=crop',
-      'https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?w=400&h=400&fit=crop',
-    ],
-    description: 'High-performance hydraulic pump for CAT excavators',
-    specs: {
-      'Displacement': '45 cc/rev',
-      'Pressure': '350 bar',
-      'Weight': '12 kg',
-    },
-    compatibility: ['CAT 320D', 'CAT 325D', 'CAT 330D'],
-    inStock: true,
-    stock: 15,
-    rating: 4.5,
-    reviews: 24,
-    oemCode: 'CAT-HPA-001',
-  },
-  {
-    _id: '2',
-    name: 'Engine Air Filter',
-    sku: 'EAF-002',
-    brand: 'Komatsu',
-    category: 'Spare Parts',
-    subcategory: 'Engine',
-    price: 150,
-    image: 'https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?w=400&h=400&fit=crop',
-    images: [
-      'https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?w=400&h=400&fit=crop',
-    ],
-    description: 'Premium engine air filter for Komatsu machinery',
-    specs: {
-      'Type': 'Dry',
-      'Diameter': '150mm',
-      'Height': '200mm',
-    },
-    compatibility: ['Komatsu PC200', 'Komatsu PC300'],
-    inStock: true,
-    stock: 50,
-    rating: 4.8,
-    reviews: 45,
-    oemCode: 'KOM-EAF-002',
-  },
-  {
-    _id: '3',
-    name: 'Transmission Fluid',
-    sku: 'TF-003',
-    brand: 'Volvo',
-    category: 'Spare Parts',
-    subcategory: 'Transmission',
-    price: 85,
-    image: 'https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?w=400&h=400&fit=crop',
-    images: [
-      'https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?w=400&h=400&fit=crop',
-    ],
-    description: 'Synthetic transmission fluid for Volvo equipment',
-    specs: {
-      'Volume': '20L',
-      'Viscosity': 'ISO 46',
-      'Type': 'Synthetic',
-    },
-    compatibility: ['Volvo EC200', 'Volvo EC300'],
-    inStock: true,
-    stock: 100,
-    rating: 4.6,
-    reviews: 32,
-    oemCode: 'VOL-TF-003',
-  },
-  {
-    _id: '4',
-    name: 'Undercarriage Track Link',
-    sku: 'UTL-004',
-    brand: 'Hitachi',
-    category: 'Spare Parts',
-    subcategory: 'Undercarriage',
-    price: 450,
-    image: 'https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?w=400&h=400&fit=crop',
-    images: [
-      'https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?w=400&h=400&fit=crop',
-    ],
-    description: 'Durable track link for Hitachi excavators',
-    specs: {
-      'Pitch': '90mm',
-      'Width': '500mm',
-      'Material': 'Alloy Steel',
-    },
-    compatibility: ['Hitachi EX200', 'Hitachi EX300'],
-    inStock: true,
-    stock: 25,
-    rating: 4.7,
-    reviews: 18,
-    oemCode: 'HIT-UTL-004',
-  },
-  {
-    _id: '5',
-    name: 'Electrical Alternator',
-    sku: 'EA-005',
-    brand: 'JCB',
-    category: 'Spare Parts',
-    subcategory: 'Electrical',
-    price: 1200,
-    image: 'https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?w=400&h=400&fit=crop',
-    images: [
-      'https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?w=400&h=400&fit=crop',
-    ],
-    description: 'High-output alternator for JCB machinery',
-    specs: {
-      'Output': '120A',
-      'Voltage': '24V',
-      'Weight': '8.5 kg',
-    },
-    compatibility: ['JCB 3CX', 'JCB 4CX'],
-    inStock: true,
-    stock: 8,
-    rating: 4.4,
-    reviews: 15,
-    oemCode: 'JCB-EA-005',
-  },
-];
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || "http://localhost:3000";
 
-export const getProducts = (filters?: {
+export const getProducts = async (filters?: {
   category?: string;
   brand?: string;
   priceMin?: number;
@@ -161,36 +29,113 @@ export const getProducts = (filters?: {
   page?: number;
   limit?: number;
 }): Promise<{ products: Product[]; total: number }> => {
-  return new Promise((resolve) => {
-    setTimeout(() => {
-      resolve({
-        products: mockProducts,
-        total: mockProducts.length,
-      });
-    }, 500);
-  });
-};
+  const params = new URLSearchParams();
+  if (filters?.category) params.append("category", filters.category);
+  if (filters?.brand) params.append("brand", filters.brand);
+  if (filters?.priceMin) params.append("priceMin", filters.priceMin.toString());
+  if (filters?.priceMax) params.append("priceMax", filters.priceMax.toString());
+  if (filters?.search) params.append("search", filters.search);
+  if (filters?.page) params.append("page", filters.page.toString());
+  if (filters?.limit) params.append("limit", filters.limit.toString());
 
-export const getProductById = (id: string): Promise<Product> => {
-  return new Promise((resolve, reject) => {
-    setTimeout(() => {
-      const product = mockProducts.find((p) => p._id === id);
-      if (product) {
-        resolve(product);
-      } else {
-        reject(new Error('Product not found'));
+  // Add cache-busting timestamp
+  params.append("_t", Date.now().toString());
+
+  const url = `${API_BASE_URL}/api/products?${params.toString()}`;
+  console.log('🌐 [DEBUG] getProducts: Making API request', {
+    url,
+    baseUrl: API_BASE_URL,
+    filters
+  });
+
+  try {
+    const response = await fetch(url, {
+      headers: {
+        'Cache-Control': 'no-cache, no-store, must-revalidate',
+        'Pragma': 'no-cache'
       }
-    }, 300);
-  });
+    });
+    console.log('🌐 [DEBUG] getProducts: Response received', {
+      status: response.status,
+      statusText: response.statusText,
+      ok: response.ok
+    });
+
+    if (!response.ok) {
+      console.error('🚫 [DEBUG] getProducts: Request failed', {
+        status: response.status,
+        statusText: response.statusText
+      });
+      throw new Error(`Failed to fetch products: ${response.status} ${response.statusText}`);
+    }
+
+    const data = await response.json();
+    console.log('✅ [DEBUG] getProducts: Request successful', {
+      productsCount: data.products?.length || 0,
+      total: data.total
+    });
+
+    return data;
+  } catch (error) {
+    console.error('🚫 [DEBUG] getProducts: Network error', {
+      error: error,
+      message: (error as any)?.message,
+      url
+    });
+    throw error;
+  }
 };
 
-export const getRelatedProducts = (category: string, currentProductId: string): Promise<Product[]> => {
-  return new Promise((resolve) => {
-    setTimeout(() => {
-      const related = mockProducts
-        .filter((p) => p.category === category && p._id !== currentProductId)
-        .slice(0, 4);
-      resolve(related);
-    }, 300);
+export const getProductById = async (id: string): Promise<Product> => {
+  const url = `${API_BASE_URL}/api/products/${encodeURIComponent(id)}`;
+  console.log('🌐 [DEBUG] getProductById: Making API request', {
+    productId: id,
+    url,
+    baseUrl: API_BASE_URL
   });
+
+  try {
+    const response = await fetch(url);
+    console.log('🌐 [DEBUG] getProductById: Response received', {
+      productId: id,
+      status: response.status,
+      statusText: response.statusText,
+      ok: response.ok
+    });
+
+    if (!response.ok) {
+      console.error('🚫 [DEBUG] getProductById: Request failed', {
+        productId: id,
+        status: response.status,
+        statusText: response.statusText
+      });
+      throw new Error(`Failed to fetch product by ID: ${response.status} ${response.statusText}`);
+    }
+
+    const product = await response.json();
+    console.log('✅ [DEBUG] getProductById: Request successful', {
+      productId: product._id,
+      productName: product.name,
+      price: product.price,
+      hasImages: !!product.images?.length
+    });
+
+    return product;
+  } catch (error) {
+    console.error('🚫 [DEBUG] getProductById: Network error', {
+      productId: id,
+      error: error,
+      message: (error as any)?.message,
+      url
+    });
+    throw error;
+  }
+};
+
+export const getRelatedProducts = async (productId: string): Promise<Product[]> => {
+  const response = await fetch(`${API_BASE_URL}/api/products/${encodeURIComponent(productId)}/similar`);
+  if (!response.ok) {
+    throw new Error("Failed to fetch related products");
+  }
+  return response.json();
 };

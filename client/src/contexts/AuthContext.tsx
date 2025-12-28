@@ -29,11 +29,24 @@ const AuthContext = createContext<AuthContextType | null>(null);
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [isAuthenticated, setIsAuthenticated] = useState(() => {
-    return !!localStorage.getItem("accessToken");
+    const auth = !!localStorage.getItem("accessToken");
+    console.log('🔐 [DEBUG] AuthContext: Initial authentication check:', {
+      hasAccessToken: !!localStorage.getItem("accessToken"),
+      hasRefreshToken: !!localStorage.getItem("refreshToken"),
+      hasUserData: !!localStorage.getItem("userData"),
+      initialAuthState: auth
+    });
+    return auth;
   });
   const [user, setUser] = useState<User | null>(() => {
     const userData = localStorage.getItem("userData");
-    return userData ? JSON.parse(userData) : null;
+    const parsedUser = userData ? JSON.parse(userData) : null;
+    console.log('👤 [DEBUG] AuthContext: Initial user data:', {
+      hasUserData: !!userData,
+      userEmail: parsedUser?.email,
+      userRole: parsedUser?.role
+    });
+    return parsedUser;
   });
   const [authConfig, setAuthConfig] = useState<AuthConfig | null>(null);
   const [authStrategy, setAuthStrategy] = useState<AuthStrategy | null>(null);
@@ -52,14 +65,23 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     fetchAuthConfig();
   }, []);
 
-  const setAuthData = (accessToken, refreshToken, userData) => {
+  const setAuthData = (accessToken: string, refreshToken: string, userData: User) => {
+    console.log('🔐 [DEBUG] setAuthData called:', {
+      hasAccessToken: !!accessToken,
+      hasRefreshToken: !!refreshToken,
+      hasUserData: !!userData,
+      userEmail: userData?.email
+    });
+
     if (accessToken || refreshToken) {
       localStorage.setItem("refreshToken", refreshToken);
       localStorage.setItem("accessToken", accessToken);
       localStorage.setItem("userData", JSON.stringify(userData));
       setUser(userData);
       setIsAuthenticated(true);
+      console.log('✅ [DEBUG] setAuthData: Successfully set authentication data');
     } else {
+      console.error('🚫 [DEBUG] setAuthData: No tokens provided');
       throw new Error('Neither refreshToken nor accessToken was returned.');
     }
   };
@@ -79,7 +101,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       setAuthData(accessToken, refreshToken, userData);
     } catch (error) {
       resetAuth();
-      throw new Error(error?.message || 'Login failed');
+      throw new Error((error as any)?.message || 'Login failed');
     }
   };
 
@@ -90,7 +112,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       setAuthData(accessToken, refreshToken, userData);
     } catch (error) {
       resetAuth();
-      throw new Error(error?.message || 'Registration failed');
+      throw new Error((error as any)?.message || 'Registration failed');
     }
   };
 

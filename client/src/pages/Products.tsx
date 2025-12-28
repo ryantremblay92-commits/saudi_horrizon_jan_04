@@ -33,12 +33,24 @@ export const Products: React.FC = () => {
 
   useEffect(() => {
     const loadProducts = async () => {
+      console.log('🛍️ [DEBUG] Products: Starting to load products');
       try {
+        console.log('🔗 [DEBUG] Products: Making API call to getProducts()');
         const res = await getProducts();
+        console.log('✅ [DEBUG] Products: API call successful', {
+          totalProducts: res.products?.length || 0,
+          totalCount: res.total,
+          sampleProducts: res.products?.slice(0, 3)?.map(p => ({ id: p._id, name: p.name, price: p.price })) || []
+        });
         setProducts(res.products);
         setFilteredProducts(res.products);
+        console.log('🎆 [DEBUG] Products: State updated successfully');
       } catch (error) {
-        console.error('Error loading products:', error);
+        console.error('🚫 [DEBUG] Products: API call failed', {
+          error: error,
+          message: (error as any)?.message,
+          stack: (error as any)?.stack
+        });
         toast({
           title: 'Error',
           description: 'Failed to load products',

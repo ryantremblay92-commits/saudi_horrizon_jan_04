@@ -13,7 +13,8 @@ import {
     RefreshCw,
     Truck,
     LogOut,
-    User
+    User,
+    BarChart3
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -33,6 +34,8 @@ interface AdminLayoutProps {
 
 const navigation = [
     { name: 'Dashboard', href: '/admin', icon: LayoutDashboard, current: true },
+    { name: 'Analytics', href: '/admin/analytics', icon: BarChart3, current: false },
+    { name: 'Inventory', href: '/admin/inventory', icon: Package, current: false },
     { name: 'Orders', href: '/admin/orders', icon: ShoppingCart, current: false },
     { name: 'Products', href: '/admin/products', icon: Package, current: false },
     { name: 'Users', href: '/admin/users', icon: Users, current: false },

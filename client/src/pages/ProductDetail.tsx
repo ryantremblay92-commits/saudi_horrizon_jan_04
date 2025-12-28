@@ -5,7 +5,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from '@/components/ui/breadcrumb';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { ChevronLeft, ShoppingCart, MessageCircle, Download } from 'lucide-react';
+import { ChevronLeft, ShoppingCart } from 'lucide-react';
 import { getProductById, getRelatedProducts, Product } from '@/api/products';
 import { addToCart } from '@/api/cart';
 import { WhatsAppButton } from '@/components/WhatsAppButton';
@@ -25,16 +25,41 @@ export const ProductDetail: React.FC = () => {
 
   useEffect(() => {
     const loadProduct = async () => {
-      if (!id) return;
+      console.log('🛍️ [DEBUG] ProductDetail: Component mounted', {
+        productId: id,
+        timestamp: new Date().toISOString()
+      });
+
+      if (!id) {
+        console.error('🚫 [DEBUG] ProductDetail: No product ID provided');
+        return;
+      }
+
       try {
+        console.log('🔍 [DEBUG] ProductDetail: Fetching product by ID:', id);
         const res = await getProductById(id);
+        console.log('✅ [DEBUG] ProductDetail: Product fetch successful', {
+          productId: res._id,
+          productName: res.name,
+          price: res.price,
+          hasImages: !!res.images?.length
+        });
         setProduct(res);
 
-        // Fetch related products
-        const related = await getRelatedProducts(res.category, res._id);
+        console.log('🔗 [DEBUG] ProductDetail: Fetching related products');
+        const related = await getRelatedProducts(id);
+        console.log('✅ [DEBUG] ProductDetail: Related products fetch successful', {
+          relatedCount: related.length,
+          relatedProducts: related.map(p => ({ id: p._id, name: p.name }))
+        });
         setRelatedProducts(related);
       } catch (error) {
-        console.error('Error loading product:', error);
+        console.error('🚫 [DEBUG] ProductDetail: Error loading product', {
+          productId: id,
+          error: error,
+          message: (error as any)?.message,
+          stack: (error as any)?.stack
+        });
         toast({
           title: 'Error',
           description: 'Failed to load product details',
@@ -125,13 +150,13 @@ export const ProductDetail: React.FC = () => {
           <div className="space-y-4">
             <div className="bg-gradient-to-br from-slate-100 to-slate-200 rounded-lg overflow-hidden h-96">
               <img
-                src={product.images[selectedImage]}
+                src={product.images && product.images.length > 0 ? product.images[selectedImage] : '/placeholder-image.png'}
                 alt={product.name}
                 className="w-full h-full object-cover"
               />
             </div>
             <div className="flex gap-2 overflow-x-auto">
-              {product.images.map((image, idx) => (
+              {product.images && product.images.map((image, idx) => (
                 <button
                   key={idx}
                   onClick={() => setSelectedImage(idx)}
@@ -272,7 +297,7 @@ export const ProductDetail: React.FC = () => {
               <Card>
                 <CardContent className="pt-6">
                   <div className="space-y-4">
-                    {Object.entries(product.specs).map(([key, value]) => (
+                    {Object.entries(product.specs || {}).map(([key, value]) => (
                       <div key={key} className="flex justify-between py-2 border-b last:border-0">
                         <span className="font-medium text-slate-600">{key}</span>
                         <span className="font-semibold">{value}</span>

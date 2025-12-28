@@ -23,6 +23,8 @@ import { AdminDashboard } from "./pages/AdminDashboard"
 import { AdminUsers } from "./pages/AdminUsers"
 import { AdminProducts } from "./pages/AdminProducts"
 import { AdminOrders } from "./pages/AdminOrders"
+import { AdminInventory } from "./pages/AdminInventory"
+import { AdminAnalytics } from "./pages/AdminAnalytics"
 import { AdminProtectedRoute } from "./components/AdminProtectedRoute"
 
 import { useTranslation } from "react-i18next";
@@ -56,9 +58,11 @@ function App() {
             
             {/* Admin Routes */}
             <Route path="/admin" element={<AdminProtectedRoute> <AdminLayout><AdminDashboard /></AdminLayout> </AdminProtectedRoute>} />
+            <Route path="/admin/analytics" element={<AdminProtectedRoute> <AdminLayout><AdminAnalytics /></AdminLayout> </AdminProtectedRoute>} />
             <Route path="/admin/users" element={<AdminProtectedRoute> <AdminLayout><AdminUsers /></AdminLayout> </AdminProtectedRoute>} />
             <Route path="/admin/products" element={<AdminProtectedRoute> <AdminLayout><AdminProducts /></AdminLayout> </AdminProtectedRoute>} />
             <Route path="/admin/orders" element={<AdminProtectedRoute> <AdminLayout><AdminOrders /></AdminLayout> </AdminProtectedRoute>} />
+            <Route path="/admin/inventory" element={<AdminProtectedRoute> <AdminLayout><AdminInventory /></AdminLayout> </AdminProtectedRoute>} />
             
             <Route path="*" element={<BlankPage />} />
           </Routes>
