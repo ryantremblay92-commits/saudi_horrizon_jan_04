@@ -3,14 +3,16 @@ import { IUser } from '../models/User';
 
 const generateAccessToken = (user: IUser): string => {
   const payload = {
-    sub: user._id
+    sub: user._id,
+    role: user.role
   };
   return jwt.sign(payload, process.env.JWT_SECRET!, { expiresIn: '1d' });
 };
 
 const generateRefreshToken = (user: IUser): string => {
   const payload = {
-    sub: user._id
+    sub: user._id,
+    role: user.role
   };
   return jwt.sign(payload, process.env.REFRESH_TOKEN_SECRET!, { expiresIn: '30d' });
 };

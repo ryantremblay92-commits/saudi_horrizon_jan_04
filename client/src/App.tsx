@@ -18,6 +18,12 @@ import { News } from "./pages/News"
 import { Contact } from "./pages/Contact"
 import { About } from "./pages/About"
 import ChatWidget from "./components/ChatWidget"
+import { AdminLayout } from "./components/admin/AdminLayout"
+import { AdminDashboard } from "./pages/AdminDashboard"
+import { AdminUsers } from "./pages/AdminUsers"
+import { AdminProducts } from "./pages/AdminProducts"
+import { AdminOrders } from "./pages/AdminOrders"
+import { AdminProtectedRoute } from "./components/AdminProtectedRoute"
 
 import { useTranslation } from "react-i18next";
 import { useEffect } from "react";
@@ -47,6 +53,13 @@ function App() {
             <Route path="/news" element={<ProtectedRoute> <Layout><News /></Layout> </ProtectedRoute>} />
             <Route path="/contact" element={<ProtectedRoute> <Layout><Contact /></Layout> </ProtectedRoute>} />
             <Route path="/about" element={<ProtectedRoute> <Layout><About /></Layout> </ProtectedRoute>} />
+            
+            {/* Admin Routes */}
+            <Route path="/admin" element={<AdminProtectedRoute> <AdminLayout><AdminDashboard /></AdminLayout> </AdminProtectedRoute>} />
+            <Route path="/admin/users" element={<AdminProtectedRoute> <AdminLayout><AdminUsers /></AdminLayout> </AdminProtectedRoute>} />
+            <Route path="/admin/products" element={<AdminProtectedRoute> <AdminLayout><AdminProducts /></AdminLayout> </AdminProtectedRoute>} />
+            <Route path="/admin/orders" element={<AdminProtectedRoute> <AdminLayout><AdminOrders /></AdminLayout> </AdminProtectedRoute>} />
+            
             <Route path="*" element={<BlankPage />} />
           </Routes>
         </Router>
