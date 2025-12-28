@@ -17,31 +17,43 @@ import { Checkout } from "./pages/Checkout"
 import { News } from "./pages/News"
 import { Contact } from "./pages/Contact"
 import { About } from "./pages/About"
+import ChatWidget from "./components/ChatWidget"
+
+import { useTranslation } from "react-i18next";
+import { useEffect } from "react";
 
 function App() {
+  const { i18n } = useTranslation();
+
+  useEffect(() => {
+    document.dir = i18n.dir();
+    document.documentElement.lang = i18n.language;
+  }, [i18n, i18n.language]);
+
   return (
-  <AuthProvider>
-    <ThemeProvider defaultTheme="light" storageKey="ui-theme">
-      <Router>
-        <Routes>
-          <Route path="/login" element={<Login />} />
-          <Route path="/register" element={<Register />} />
-          <Route path="/" element={<ProtectedRoute> <Layout><Home /></Layout> </ProtectedRoute>} />
-          <Route path="/products" element={<ProtectedRoute> <Layout><Products /></Layout> </ProtectedRoute>} />
-          <Route path="/products/:id" element={<ProtectedRoute> <Layout><ProductDetail /></Layout> </ProtectedRoute>} />
-          <Route path="/machinery" element={<ProtectedRoute> <Layout><MachineryPage /></Layout> </ProtectedRoute>} />
-          <Route path="/machinery/:id" element={<ProtectedRoute> <Layout><MachineryDetail /></Layout> </ProtectedRoute>} />
-          <Route path="/cart" element={<ProtectedRoute> <Layout><Cart /></Layout> </ProtectedRoute>} />
-          <Route path="/checkout" element={<ProtectedRoute> <Layout><Checkout /></Layout> </ProtectedRoute>} />
-          <Route path="/news" element={<ProtectedRoute> <Layout><News /></Layout> </ProtectedRoute>} />
-          <Route path="/contact" element={<ProtectedRoute> <Layout><Contact /></Layout> </ProtectedRoute>} />
-          <Route path="/about" element={<ProtectedRoute> <Layout><About /></Layout> </ProtectedRoute>} />
-          <Route path="*" element={<BlankPage />} />
-        </Routes>
-      </Router>
-      <Toaster />
-    </ThemeProvider>
-  </AuthProvider>
+    <AuthProvider>
+      <ThemeProvider defaultTheme="light" storageKey="ui-theme">
+        <Router>
+          <Routes>
+            <Route path="/login" element={<Login />} />
+            <Route path="/register" element={<Register />} />
+            <Route path="/" element={<ProtectedRoute> <Layout><Home /></Layout> </ProtectedRoute>} />
+            <Route path="/products" element={<ProtectedRoute> <Layout><Products /></Layout> </ProtectedRoute>} />
+            <Route path="/products/:id" element={<ProtectedRoute> <Layout><ProductDetail /></Layout> </ProtectedRoute>} />
+            <Route path="/machinery" element={<ProtectedRoute> <Layout><MachineryPage /></Layout> </ProtectedRoute>} />
+            <Route path="/machinery/:id" element={<ProtectedRoute> <Layout><MachineryDetail /></Layout> </ProtectedRoute>} />
+            <Route path="/cart" element={<ProtectedRoute> <Layout><Cart /></Layout> </ProtectedRoute>} />
+            <Route path="/checkout" element={<ProtectedRoute> <Layout><Checkout /></Layout> </ProtectedRoute>} />
+            <Route path="/news" element={<ProtectedRoute> <Layout><News /></Layout> </ProtectedRoute>} />
+            <Route path="/contact" element={<ProtectedRoute> <Layout><Contact /></Layout> </ProtectedRoute>} />
+            <Route path="/about" element={<ProtectedRoute> <Layout><About /></Layout> </ProtectedRoute>} />
+            <Route path="*" element={<BlankPage />} />
+          </Routes>
+        </Router>
+        <Toaster />
+        <ChatWidget />
+      </ThemeProvider>
+    </AuthProvider>
   )
 }
 

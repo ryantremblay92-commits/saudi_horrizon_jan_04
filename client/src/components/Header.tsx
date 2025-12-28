@@ -4,6 +4,8 @@ import { ThemeToggle } from "./ui/theme-toggle"
 import { useAuth } from "@/contexts/AuthContext"
 import { useNavigate } from "react-router-dom"
 import { useState } from "react"
+import { useTranslation } from "react-i18next"
+import { LanguageSwitcher } from "./LanguageSwitcher"
 import {
   Sheet,
   SheetContent,
@@ -14,6 +16,7 @@ import { getCart } from "@/api/cart"
 export function Header() {
   const { logout } = useAuth()
   const navigate = useNavigate()
+  const { t } = useTranslation()
   const [cartCount, setCartCount] = useState(getCart().length)
 
   const handleLogout = () => {
@@ -22,22 +25,22 @@ export function Header() {
   }
 
   const navItems = [
-    { label: "Home", path: "/" },
-    { label: "Spare Parts", path: "/products" },
-    { label: "Machinery", path: "/machinery" },
-    { label: "News", path: "/news" },
-    { label: "About", path: "/about" },
-    { label: "Contact", path: "/contact" },
+    { label: t('nav.home'), path: "/" },
+    { label: t('nav.spare_parts'), path: "/products" },
+    { label: t('nav.machinery'), path: "/machinery" },
+    { label: t('nav.news'), path: "/news" },
+    { label: t('nav.about'), path: "/about" },
+    { label: t('nav.contact'), path: "/contact" },
   ]
 
   return (
     <header className="fixed top-0 z-50 w-full border-b bg-background/80 backdrop-blur-sm">
       <div className="flex h-16 items-center justify-between px-6">
-        <div 
+        <div
           className="text-xl font-bold cursor-pointer hover:text-blue-600 transition-colors"
           onClick={() => navigate("/")}
         >
-          MachineHub
+          {t('common.brand')}
         </div>
 
         {/* Desktop Navigation */}
@@ -69,6 +72,7 @@ export function Header() {
               </span>
             )}
           </Button>
+          <LanguageSwitcher />
           <ThemeToggle />
           <Button variant="ghost" size="icon" onClick={handleLogout}>
             <LogOut className="h-5 w-5" />

@@ -1,6 +1,6 @@
-# MachineHub Shared
+# Saudi Horizon Shared
 
-Shared TypeScript utilities, types, and configurations used across the MachineHub application.
+Shared TypeScript utilities, types, and configurations used across the Saudi Horizon application.
 
 ## Overview
 

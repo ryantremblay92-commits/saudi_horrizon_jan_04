@@ -183,3 +183,14 @@ export const getProductById = (id: string): Promise<Product> => {
     }, 300);
   });
 };
+
+export const getRelatedProducts = (category: string, currentProductId: string): Promise<Product[]> => {
+  return new Promise((resolve) => {
+    setTimeout(() => {
+      const related = mockProducts
+        .filter((p) => p.category === category && p._id !== currentProductId)
+        .slice(0, 4);
+      resolve(related);
+    }, 300);
+  });
+};

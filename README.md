@@ -1,10 +1,10 @@
-# MachineHub
+# Saudi Horizon
 
 A comprehensive B2B marketplace platform for heavy equipment spare parts and machinery, built with modern web technologies.
 
 ## Overview
 
-MachineHub is a full-stack web application that serves as a B2B marketplace connecting buyers and sellers in the heavy equipment industry. The platform features product listings, machinery sales, user authentication, shopping cart functionality, and integrated communication tools.
+Saudi Horizon is a full-stack web application that serves as a B2B marketplace connecting buyers and sellers in the heavy equipment industry. The platform features product listings, machinery sales, user authentication, shopping cart functionality, and integrated communication tools.
 
 ## Architecture
 

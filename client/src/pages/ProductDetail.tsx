@@ -6,18 +6,22 @@ import { Badge } from '@/components/ui/badge';
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from '@/components/ui/breadcrumb';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { ChevronLeft, ShoppingCart, MessageCircle, Download } from 'lucide-react';
-import { getProductById, Product } from '@/api/products';
+import { getProductById, getRelatedProducts, Product } from '@/api/products';
 import { addToCart } from '@/api/cart';
 import { WhatsAppButton } from '@/components/WhatsAppButton';
 import { useToast } from '@/hooks/useToast';
+import { ProductCard } from '@/components/ProductCard';
+import { QuickInquiryDialog } from '@/components/QuickInquiryDialog';
 
 export const ProductDetail: React.FC = () => {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
   const { toast } = useToast();
   const [product, setProduct] = useState<Product | null>(null);
+  const [relatedProducts, setRelatedProducts] = useState<Product[]>([]);
   const [quantity, setQuantity] = useState(1);
   const [selectedImage, setSelectedImage] = useState(0);
+  const [inquiryProduct, setInquiryProduct] = useState<Product | null>(null);
 
   useEffect(() => {
     const loadProduct = async () => {
@@ -25,6 +29,10 @@ export const ProductDetail: React.FC = () => {
       try {
         const res = await getProductById(id);
         setProduct(res);
+
+        // Fetch related products
+        const related = await getRelatedProducts(res.category, res._id);
+        setRelatedProducts(related);
       } catch (error) {
         console.error('Error loading product:', error);
         toast({
@@ -54,6 +62,23 @@ export const ProductDetail: React.FC = () => {
     toast({
       title: 'Added to Cart',
       description: `${quantity} x ${product.name} added to your cart`,
+    });
+  };
+
+  const handleAddToCartRelated = (product: Product) => {
+    addToCart({
+      _id: product._id,
+      name: product.name,
+      price: product.price,
+      quantity: 1,
+      image: product.image,
+      sku: product.sku,
+      type: 'product',
+    });
+
+    toast({
+      title: 'Added to Cart',
+      description: `1 x ${product.name} added to your cart`,
     });
   };
 
@@ -111,8 +136,8 @@ export const ProductDetail: React.FC = () => {
                   key={idx}
                   onClick={() => setSelectedImage(idx)}
                   className={`w-20 h-20 rounded-lg overflow-hidden border-2 transition-all ${selectedImage === idx
-                      ? 'border-blue-600'
-                      : 'border-slate-200 hover:border-slate-300'
+                    ? 'border-blue-600'
+                    : 'border-slate-200 hover:border-slate-300'
                     }`}
                 >
                   <img
@@ -295,7 +320,31 @@ export const ProductDetail: React.FC = () => {
             </TabsContent>
           </Tabs>
         </div>
+
+        {/* Related Products */}
+        {relatedProducts.length > 0 && (
+          <div className="mt-16">
+            <h2 className="text-2xl font-bold mb-6">Related Products</h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+              {relatedProducts.map((relatedProduct) => (
+                <ProductCard
+                  key={relatedProduct._id}
+                  product={relatedProduct}
+                  onAddToCart={handleAddToCartRelated}
+                  onQuickInquiry={setInquiryProduct}
+                />
+              ))}
+            </div>
+          </div>
+        )}
       </div>
+
+      <QuickInquiryDialog
+        open={!!inquiryProduct}
+        onOpenChange={(open) => !open && setInquiryProduct(null)}
+        productName={inquiryProduct?.name || ''}
+        productId={inquiryProduct?._id || ''}
+      />
     </div>
   );
 };

@@ -120,19 +120,19 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   };
 
   return (
-      <AuthContext.Provider value={{
-        user,
-        isAuthenticated,
-        authStrategy,
-        authConfig,
-        login,
-        loginWithOAuth,
-        register,
-        logout,
-        setAuthData
-      }}>
-        {children}
-      </AuthContext.Provider>
+    <AuthContext.Provider value={{
+      user,
+      isAuthenticated,
+      authStrategy,
+      authConfig,
+      login,
+      loginWithOAuth,
+      register,
+      logout,
+      setAuthData
+    }}>
+      {children}
+    </AuthContext.Provider>
   );
 }
 
@@ -143,4 +143,3 @@ export function useAuth() {
   }
   return context;
 }
-

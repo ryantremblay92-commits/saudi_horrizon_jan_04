@@ -27,7 +27,7 @@ export const About: React.FC = () => {
 
         {/* Hero Section */}
         <div className="mb-12 space-y-6">
-          <h1 className="text-4xl font-bold">About MachineHub</h1>
+          <h1 className="text-4xl font-bold">About Saudi Horizon</h1>
           <p className="text-xl text-slate-600 max-w-3xl">
             Leading B2B marketplace for construction machinery spare parts and equipment,
             serving thousands of customers across 50+ countries.
@@ -39,7 +39,7 @@ export const About: React.FC = () => {
           <div className="space-y-4">
             <h2 className="text-2xl font-bold">Our Story</h2>
             <p className="text-slate-600">
-              Founded in 1999, MachineHub has been a trusted partner for construction
+              Founded in 1999, Saudi Horizon has been a trusted partner for construction
               companies, equipment dealers, and maintenance contractors worldwide. We
               started with a simple mission: to make quality spare parts and machinery
               accessible to everyone in the construction industry.
@@ -148,7 +148,7 @@ export const About: React.FC = () => {
         <div className="bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-lg p-12 text-center space-y-6">
           <h2 className="text-3xl font-bold">Ready to Get Started?</h2>
           <p className="text-lg text-blue-100 max-w-2xl mx-auto">
-            Join thousands of satisfied customers who trust MachineHub for their
+            Join thousands of satisfied customers who trust Saudi Horizon for their
             construction equipment needs.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">

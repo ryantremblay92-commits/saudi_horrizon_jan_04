@@ -1,6 +1,6 @@
-# MachineHub Server
+# Saudi Horizon Server
 
-The Node.js/Express backend API for the MachineHub B2B marketplace platform.
+The Node.js/Express backend API for the Saudi Horizon B2B marketplace platform.
 
 ## Overview
 

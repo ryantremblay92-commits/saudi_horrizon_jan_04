@@ -1,8 +1,8 @@
-# MachineHub Feature Integration Documentation
+# Saudi Horizon Feature Integration Documentation
 
 ## Overview
 
-This document details the integration of three major features into the MachineHub platform:
+This document details the integration of three major features into the Saudi Horizon platform:
 1. **Live Chat System** - Real-time messaging between users
 2. **React Native Mobile App** - Cross-platform mobile application
 3. **Shipping API Integration** - Automated shipping rates, labels, and tracking

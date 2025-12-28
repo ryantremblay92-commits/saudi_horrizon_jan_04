@@ -1,6 +1,6 @@
-# MachineHub Deployment Guide
+# Saudi Horizon Deployment Guide
 
-Complete guide for deploying the MachineHub B2B marketplace platform to production environments.
+Complete guide for deploying the Saudi Horizon B2B marketplace platform to production environments.
 
 ## Prerequisites
 
@@ -167,7 +167,7 @@ sudo nano /etc/systemd/system/machinehub.service
 
 ```ini
 [Unit]
-Description=MachineHub Application
+Description=Saudi Horizon Application
 After=network.target mongod.service
 
 [Service]

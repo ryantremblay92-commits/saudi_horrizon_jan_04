@@ -1,6 +1,6 @@
-# MachineHub API Reference
+# Saudi Horizon API Reference
 
-Complete API documentation for the MachineHub B2B marketplace platform.
+Complete API documentation for the Saudi Horizon B2B marketplace platform.
 
 ## Base URL
 ```

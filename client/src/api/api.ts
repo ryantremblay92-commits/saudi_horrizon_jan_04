@@ -2,6 +2,7 @@ import axios, { AxiosRequestConfig, AxiosError, InternalAxiosRequestConfig } fro
 import JSONbig from 'json-bigint';
 
 const localApi = axios.create({
+  baseURL: 'http://localhost:3000',
   headers: {
     'Content-Type': 'application/json',
   },
@@ -40,8 +41,8 @@ const setupInterceptors = (apiInstance: typeof axios) => {
 
       // Only refresh token when we get a 401/403 error (token is invalid/expired)
       if (error.response?.status && [401, 403].includes(error.response.status) &&
-          !originalRequest._retry &&
-          originalRequest.url && !isRefreshTokenEndpoint(originalRequest.url)) {
+        !originalRequest._retry &&
+        originalRequest.url && !isRefreshTokenEndpoint(originalRequest.url)) {
         originalRequest._retry = true;
 
         try {

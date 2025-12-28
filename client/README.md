@@ -1,6 +1,6 @@
-# MachineHub Client
+# Saudi Horizon Client
 
-The React-based frontend application for the MachineHub B2B marketplace platform.
+The React-based frontend application for the Saudi Horizon B2B marketplace platform.
 
 ## Overview
 

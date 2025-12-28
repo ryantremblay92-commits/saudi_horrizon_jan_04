@@ -7,10 +7,12 @@ import jwt from 'jsonwebtoken';
 import basicRoutes from './routes/index';
 import authRoutes from './routes/authRoutes';
 import orderRoutes from './routes/orderRoutes';
+import chatbotRoutes from './routes/chatbotRoutes';
 import { connectDB } from './config/database';
 import cors from 'cors';
 import User from './models/User';
 import ChatMessage from './models/ChatMessage';
+import seedProducts from './utils/seedProducts';
 
 // Load environment variables
 dotenv.config();
@@ -33,7 +35,9 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
 // Database connection
-connectDB();
+connectDB().then(() => {
+  seedProducts(); // Seed products after DB connection
+});
 
 const server = createServer(app);
 const io = new Server(server, {
@@ -89,6 +93,8 @@ app.use(basicRoutes);
 app.use('/api/auth', authRoutes);
 // Order Routes
 app.use('/api/orders', orderRoutes);
+// Chatbot Routes
+app.use('/api/chat', chatbotRoutes);
 
 // If no routes handled the request, it's a 404
 app.use((req: Request, res: Response) => {
