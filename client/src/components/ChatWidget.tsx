@@ -15,8 +15,7 @@ interface Message {
 }
 
 const ChatWidget: React.FC = () => {
-    // const { user } = useAuth();
-    const user = null;
+    const { user } = useAuth();
     const [isOpen, setIsOpen] = useState(false);
     const [messages, setMessages] = useState<Message[]>([
         { role: 'assistant', content: 'Hello! How can I help you regarding our machinery or services today?' }
