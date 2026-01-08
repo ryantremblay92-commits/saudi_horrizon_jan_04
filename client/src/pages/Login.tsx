@@ -12,9 +12,11 @@ import {
   CardTitle,
   CardFooter,
 } from "@/components/ui/card"
+import { Separator } from "@/components/ui/separator"
 import { useToast } from "@/hooks/useToast"
 import {
-  LogIn
+  LogIn,
+  Chrome
 } from "lucide-react"
 import { useAuth } from "@/contexts/AuthContext"
 
@@ -35,6 +37,7 @@ export function Login() {
   // Handle OAuth callback with authorization code
   useEffect(() => {
     const code = searchParams.get('code')
+    const state = searchParams.get('state')
     const error = searchParams.get('error')
 
     if (error) {
@@ -52,10 +55,17 @@ export function Login() {
         try {
           setLoading(true)
           const redirectUri = `${window.location.origin}/login`
+
+          // Extract provider from state if present (format: "provider:randomState")
+          let provider = 'default'
+          if (state && state.includes(':')) {
+            provider = state.split(':')[0]
+          }
+
           const response = await fetch('/api/auth/oauth/exchange', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ code, redirectUri })
+            body: JSON.stringify({ code, redirectUri, provider })
           })
 
           if (!response.ok) {
@@ -72,7 +82,7 @@ export function Login() {
             description: "Logged in successfully",
           })
           navigate("/")
-        } catch (err: Error) {
+        } catch (err: any) {
           console.error('Failed to exchange code:', err)
           toast({
             variant: "destructive",
@@ -185,6 +195,70 @@ export function Login() {
               )}
             </Button>
           </form>
+
+          {/* Social Login Section */}
+          {(authStrategy === 'multi_oauth' || authStrategy === 'google_oauth') && authConfig?.oauth && (
+            <>
+              <div className="relative my-6">
+                <div className="absolute inset-0 flex items-center">
+                  <Separator />
+                </div>
+                <div className="relative flex justify-center text-xs uppercase">
+                  <span className="bg-background px-2 text-muted-foreground">Or continue with</span>
+                </div>
+              </div>
+
+              <div className="space-y-3">
+                {(authStrategy === 'google_oauth' || authConfig.oauth.google) && (
+                  <Button
+                    type="button"
+                    variant="outline"
+                    className="w-full border-gray-300 hover:bg-gray-50 transition-all duration-200"
+                    onClick={() => {
+                      try {
+                        loginWithOAuth('google')
+                      } catch (error) {
+                        console.error("Google OAuth error:", error)
+                        toast({
+                          variant: "destructive",
+                          title: "Error",
+                          description: "Google login is not configured",
+                        })
+                      }
+                    }}
+                    disabled={loading}
+                  >
+                    <Chrome className="mr-2 h-4 w-4 text-red-500" />
+                    Continue with Google
+                  </Button>
+                )}
+
+                {authStrategy === 'multi_oauth' && authConfig.oauth.pythagora && (
+                  <Button
+                    type="button"
+                    variant="outline"
+                    className="w-full border-gray-300 hover:bg-gray-50 transition-all duration-200"
+                    onClick={() => {
+                      try {
+                        loginWithOAuth('pythagora')
+                      } catch (error) {
+                        console.error("Pythagora OAuth error:", error)
+                        toast({
+                          variant: "destructive",
+                          title: "Error",
+                          description: "Pythagora login is not configured",
+                        })
+                      }
+                    }}
+                    disabled={loading}
+                  >
+                    <LogIn className="mr-2 h-4 w-4" />
+                    Continue with Pythagora
+                  </Button>
+                )}
+              </div>
+            </>
+          )}
         </CardContent>
         <CardFooter className="flex justify-center">
           <Button

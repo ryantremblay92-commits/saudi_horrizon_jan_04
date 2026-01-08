@@ -38,7 +38,7 @@ export const News: React.FC = () => {
   }, [toast]);
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 to-slate-100 py-8">
+    <div className="min-h-screen bg-background py-8">
       <div className="max-w-6xl mx-auto px-4">
         {/* Breadcrumb */}
         <Breadcrumb className="mb-8">
@@ -77,7 +77,7 @@ export const News: React.FC = () => {
                     <div>
                       <Badge className="mb-3">{news[0].category}</Badge>
                       <h2 className="text-2xl font-bold mb-3">{news[0].title}</h2>
-                      <p className="text-slate-600 mb-4">{news[0].excerpt}</p>
+                      <p className="text-muted-foreground mb-4">{news[0].excerpt}</p>
                     </div>
                     <div className="flex items-center justify-between">
                       <span className="text-sm text-muted-foreground">
@@ -146,11 +146,11 @@ export const News: React.FC = () => {
                     </CardDescription>
                   </CardHeader>
                   <CardContent className="space-y-4">
-                    <p className="text-slate-600">{event.description}</p>
+                    <p className="text-muted-foreground">{event.description}</p>
                     <div className="flex gap-2">
                       {event.registrationLink && (
                         <Button
-                          className="flex-1 bg-blue-600 hover:bg-blue-700"
+                          className="flex-1"
                           onClick={() =>
                             window.open(event.registrationLink, '_blank')
                           }

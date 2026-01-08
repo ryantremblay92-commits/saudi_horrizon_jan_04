@@ -89,7 +89,7 @@ export const MachineryPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 to-slate-100 py-8">
+    <div className="min-h-screen bg-background py-8">
       <div className="max-w-7xl mx-auto px-4">
         {/* Breadcrumb */}
         <Breadcrumb className="mb-8">
@@ -119,7 +119,7 @@ export const MachineryPage: React.FC = () => {
             {/* Header */}
             <div className="mb-8 space-y-4">
               <h1 className="text-3xl font-bold">Construction Machinery</h1>
-              <p className="text-slate-600">
+              <p className="text-muted-foreground">
                 Showing {filteredMachinery.length} of {machinery.length} items
               </p>
 
@@ -154,17 +154,18 @@ export const MachineryPage: React.FC = () => {
             {/* Machinery Grid */}
             {filteredMachinery.length > 0 ? (
               <div className={viewMode === 'grid' ? 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6' : 'space-y-4'}>
-                {filteredMachinery.map((item) => (
+                {filteredMachinery.map((item, index) => (
                   <MachineryCard
                     key={item._id}
                     machinery={item}
                     onQuickInquiry={handleQuickInquiry}
+                    index={index}
                   />
                 ))}
               </div>
             ) : (
               <div className="text-center py-12">
-                <p className="text-lg text-slate-600">No machinery found matching your filters</p>
+                <p className="text-lg text-muted-foreground">No machinery found matching your filters</p>
                 <Button
                   variant="outline"
                   className="mt-4"

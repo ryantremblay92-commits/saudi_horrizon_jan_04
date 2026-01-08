@@ -15,7 +15,7 @@ import User from './models/User';
 import ChatMessage from './models/ChatMessage';
 
 // Load environment variables
-dotenv.config();
+dotenv.config(); // Force restart for env changes
 
 if (!process.env.DATABASE_URL) {
   console.error("Error: DATABASE_URL variables in .env missing.");

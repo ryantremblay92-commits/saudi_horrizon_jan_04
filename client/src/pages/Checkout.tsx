@@ -141,7 +141,7 @@ export const Checkout: React.FC = () => {
 
   if (submitted) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-slate-50 to-slate-100 py-8">
+      <div className="min-h-screen bg-background py-8">
         <div className="max-w-2xl mx-auto px-4">
           <div className="text-center space-y-6 py-12">
             <CheckCircle className="w-16 h-16 text-green-500 mx-auto" />
@@ -152,16 +152,15 @@ export const Checkout: React.FC = () => {
               <p className="text-sm text-muted-foreground">
                 {isQuoteFlow ? 'Quote Reference' : 'Order Number'}
               </p>
-              <p className="text-2xl font-bold text-blue-600">{orderNumber}</p>
+              <p className="text-2xl font-bold text-primary">{orderNumber}</p>
             </div>
-            <p className="text-slate-600">
+            <p className="text-muted-foreground">
               {isQuoteFlow
                 ? 'Our sales team will contact you shortly with a detailed quote.'
                 : 'You will receive an order confirmation email shortly.'}
             </p>
             <div className="flex gap-4 justify-center">
               <Button
-                className="bg-blue-600 hover:bg-blue-700"
                 onClick={() => navigate('/')}
               >
                 Back to Home
@@ -180,7 +179,7 @@ export const Checkout: React.FC = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 to-slate-100 py-8">
+    <div className="min-h-screen bg-background py-8">
       <div className="max-w-6xl mx-auto px-4">
         {/* Breadcrumb */}
         <Breadcrumb className="mb-8">
@@ -433,7 +432,7 @@ export const Checkout: React.FC = () => {
 
               <Button
                 type="submit"
-                className="w-full bg-blue-600 hover:bg-blue-700 h-12 text-lg"
+                className="w-full h-12 text-lg"
               >
                 {isQuoteFlow ? 'Submit Quote Request' : 'Place Order'}
                 <ArrowRight className="w-4 h-4 ml-2" />
@@ -474,7 +473,7 @@ export const Checkout: React.FC = () => {
                   )}
                   <div className="border-t pt-2 flex justify-between font-bold text-lg">
                     <span>Total</span>
-                    <span className="text-blue-600">
+                    <span className="text-primary">
                       ${isQuoteFlow ? subtotal.toLocaleString() : total.toLocaleString()}
                     </span>
                   </div>

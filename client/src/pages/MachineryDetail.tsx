@@ -39,7 +39,7 @@ export const MachineryDetail: React.FC = () => {
   if (!machinery) {
     return (
       <div className="min-h-screen flex items-center justify-center">
-        <p className="text-lg text-slate-600">Loading...</p>
+        <p className="text-lg text-muted-foreground">Loading...</p>
       </div>
     );
   }
@@ -51,7 +51,7 @@ export const MachineryDetail: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 to-slate-100 py-8">
+    <div className="min-h-screen bg-background py-8">
       <div className="max-w-6xl mx-auto px-4">
         {/* Breadcrumb */}
         <Breadcrumb className="mb-8">
@@ -95,11 +95,10 @@ export const MachineryDetail: React.FC = () => {
                 <button
                   key={idx}
                   onClick={() => setSelectedImage(idx)}
-                  className={`w-20 h-20 rounded-lg overflow-hidden border-2 transition-all ${
-                    selectedImage === idx
-                      ? 'border-blue-600'
-                      : 'border-slate-200 hover:border-slate-300'
-                  }`}
+                  className={`w-20 h-20 rounded-lg overflow-hidden border-2 transition-all ${selectedImage === idx
+                    ? 'border-primary'
+                    : 'border-slate-200 hover:border-slate-300'
+                    }`}
                 >
                   <img
                     src={image}
@@ -124,14 +123,14 @@ export const MachineryDetail: React.FC = () => {
                   <span className="text-sm text-muted-foreground">({machinery.reviews} reviews)</span>
                 </div>
               </div>
-              <p className="text-slate-600">{machinery.description}</p>
+              <p className="text-muted-foreground">{machinery.description}</p>
             </div>
 
             {/* Pricing */}
             <Card>
               <CardContent className="pt-6 space-y-4">
                 <div className="flex items-baseline gap-2">
-                  <span className="text-4xl font-bold text-blue-600">
+                  <span className="text-4xl font-bold text-primary">
                     ${machinery.price.toLocaleString()}
                   </span>
                 </div>

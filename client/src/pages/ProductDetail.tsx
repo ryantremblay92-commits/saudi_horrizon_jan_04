@@ -110,13 +110,13 @@ export const ProductDetail: React.FC = () => {
   if (!product) {
     return (
       <div className="min-h-screen flex items-center justify-center">
-        <p className="text-lg text-slate-600">Loading...</p>
+        <p className="text-lg text-muted-foreground">Loading...</p>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 to-slate-100 py-8">
+    <div className="min-h-screen bg-background py-8">
       <div className="max-w-6xl mx-auto px-4">
         {/* Breadcrumb */}
         <Breadcrumb className="mb-8">
@@ -161,7 +161,7 @@ export const ProductDetail: React.FC = () => {
                   key={idx}
                   onClick={() => setSelectedImage(idx)}
                   className={`w-20 h-20 rounded-lg overflow-hidden border-2 transition-all ${selectedImage === idx
-                    ? 'border-blue-600'
+                    ? 'border-primary'
                     : 'border-slate-200 hover:border-slate-300'
                     }`}
                 >
@@ -192,14 +192,14 @@ export const ProductDetail: React.FC = () => {
                   <Badge className="bg-red-500">Out of Stock</Badge>
                 )}
               </div>
-              <p className="text-slate-600">{product.description}</p>
+              <p className="text-muted-foreground">{product.description}</p>
             </div>
 
             {/* Pricing */}
             <Card>
               <CardContent className="pt-6 space-y-4">
                 <div className="flex items-baseline gap-2">
-                  <span className="text-4xl font-bold text-blue-600">
+                  <span className="text-4xl font-bold text-primary">
                     ${product.price.toLocaleString()}
                   </span>
                   <span className="text-sm text-muted-foreground">per unit</span>
@@ -233,7 +233,7 @@ export const ProductDetail: React.FC = () => {
 
                 <div className="flex gap-2 pt-4">
                   <Button
-                    className="flex-1 bg-blue-600 hover:bg-blue-700"
+                    className="flex-1"
                     onClick={handleAddToCart}
                   >
                     <ShoppingCart className="w-4 h-4 mr-2" />
@@ -299,7 +299,7 @@ export const ProductDetail: React.FC = () => {
                   <div className="space-y-4">
                     {Object.entries(product.specs || {}).map(([key, value]) => (
                       <div key={key} className="flex justify-between py-2 border-b last:border-0">
-                        <span className="font-medium text-slate-600">{key}</span>
+                        <span className="font-medium text-muted-foreground">{key}</span>
                         <span className="font-semibold">{value}</span>
                       </div>
                     ))}
@@ -330,15 +330,15 @@ export const ProductDetail: React.FC = () => {
                 <CardContent className="pt-6 space-y-4">
                   <div>
                     <h3 className="font-semibold mb-2">Warranty</h3>
-                    <p className="text-slate-600">24 months manufacturer warranty</p>
+                    <p className="text-muted-foreground">24 months manufacturer warranty</p>
                   </div>
                   <div>
                     <h3 className="font-semibold mb-2">Shipping</h3>
-                    <p className="text-slate-600">Free shipping on orders over $500</p>
+                    <p className="text-muted-foreground">Free shipping on orders over $500</p>
                   </div>
                   <div>
                     <h3 className="font-semibold mb-2">Return Policy</h3>
-                    <p className="text-slate-600">30-day money-back guarantee</p>
+                    <p className="text-muted-foreground">30-day money-back guarantee</p>
                   </div>
                 </CardContent>
               </Card>

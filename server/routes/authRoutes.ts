@@ -19,6 +19,10 @@ const PYTHAGORA_IDP_URL = process.env.PYTHAGORA_IDP_URL;
 const OAUTH_CLIENT_ID = process.env.OAUTH_CLIENT_ID;
 const OAUTH_CLIENT_SECRET = process.env.OAUTH_CLIENT_SECRET;
 
+// Google OAuth configuration
+const GOOGLE_CLIENT_ID = process.env.GOOGLE_CLIENT_ID;
+const GOOGLE_CLIENT_SECRET = process.env.GOOGLE_CLIENT_SECRET;
+
 interface AuthRequest extends Request {
   user?: Record<string, unknown>;
 }
@@ -26,9 +30,12 @@ interface AuthRequest extends Request {
 interface AuthConfigResponse {
   strategy: string;
   oauth?: {
-    authorizeUrl: string;
-    clientId: string;
-    scope: string;
+    [key: string]: {
+      name: string;
+      authorizeUrl: string;
+      clientId: string;
+      scope: string;
+    };
   };
 }
 
@@ -78,10 +85,52 @@ router.get('/config', (req: Request, res: Response) => {
     }
 
     config.oauth = {
-      authorizeUrl: `${PYTHAGORA_IDP_URL}/oauth/authorize`,
-      clientId: OAUTH_CLIENT_ID,
-      scope: 'openid profile email'
+      pythagora: {
+        name: 'Pythagora',
+        authorizeUrl: `${PYTHAGORA_IDP_URL}/oauth/authorize`,
+        clientId: OAUTH_CLIENT_ID,
+        scope: 'openid profile email'
+      }
     };
+  }
+
+  if (AUTH_STRATEGY === 'google_oauth') {
+    if (!GOOGLE_CLIENT_ID) {
+      return res.status(500).json({
+        error: 'Google OAuth not configured. Please set GOOGLE_CLIENT_ID environment variable.'
+      });
+    }
+
+    config.oauth = {
+      google: {
+        name: 'Google',
+        authorizeUrl: 'https://accounts.google.com/o/oauth2/v2/auth',
+        clientId: GOOGLE_CLIENT_ID,
+        scope: 'openid profile email'
+      }
+    };
+  }
+
+  if (AUTH_STRATEGY === 'multi_oauth') {
+    config.oauth = {};
+
+    if (PYTHAGORA_IDP_URL && OAUTH_CLIENT_ID) {
+      config.oauth.pythagora = {
+        name: 'Pythagora',
+        authorizeUrl: `${PYTHAGORA_IDP_URL}/oauth/authorize`,
+        clientId: OAUTH_CLIENT_ID,
+        scope: 'openid profile email'
+      };
+    }
+
+    if (GOOGLE_CLIENT_ID) {
+      config.oauth.google = {
+        name: 'Google',
+        authorizeUrl: 'https://accounts.google.com/o/oauth2/v2/auth',
+        clientId: GOOGLE_CLIENT_ID,
+        scope: 'openid profile email'
+      };
+    }
   }
 
   res.json(config);
@@ -148,6 +197,164 @@ if (AUTH_STRATEGY === 'pythagora_oauth') {
       console.error('OAuth token exchange error:', error);
       return res.status(400).json({ message: 'Authentication failed. Please try again.' });
     }
+  });
+}
+
+// Google OAuth exchange endpoint
+if (AUTH_STRATEGY === 'google_oauth' || AUTH_STRATEGY === 'multi_oauth') {
+  router.post('/oauth/exchange', async (req: Request, res: Response) => {
+    const { code, redirectUri, provider } = req.body;
+
+    if (!code) {
+      return res.status(400).json({ message: 'Code is required' });
+    }
+
+    if (!redirectUri) {
+      return res.status(400).json({ message: 'Redirect URI is required' });
+    }
+
+    // Determine which provider to use
+    const oauthProvider = provider || (AUTH_STRATEGY === 'google_oauth' ? 'google' : null);
+
+    if (oauthProvider === 'google') {
+      if (!GOOGLE_CLIENT_ID || !GOOGLE_CLIENT_SECRET) {
+        return res.status(500).json({ message: 'Google OAuth not configured' });
+      }
+
+      try {
+        // Exchange code for tokens with Google
+        const tokenResponse = await fetch('https://oauth2.googleapis.com/token', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/x-www-form-urlencoded',
+          },
+          body: new URLSearchParams({
+            code: code as string,
+            client_id: GOOGLE_CLIENT_ID,
+            client_secret: GOOGLE_CLIENT_SECRET,
+            redirect_uri: redirectUri,
+            grant_type: 'authorization_code',
+          }),
+        });
+
+        if (!tokenResponse.ok) {
+          console.error('Google token exchange failed:', await tokenResponse.text());
+          return res.status(400).json({ message: 'Failed to exchange code with Google' });
+        }
+
+        const tokenData = await tokenResponse.json();
+
+        // Get user info from Google
+        const userInfoResponse = await fetch('https://www.googleapis.com/oauth2/v2/userinfo', {
+          headers: {
+            'Authorization': `Bearer ${tokenData.access_token}`,
+          },
+        });
+
+        if (!userInfoResponse.ok) {
+          console.error('Failed to get user info from Google');
+          return res.status(400).json({ message: 'Failed to get user info from Google' });
+        }
+
+        const userInfo = await userInfoResponse.json();
+
+        if (!userInfo.email) {
+          return res.status(400).json({ message: 'No email found in Google user info' });
+        }
+
+        // Find or create user
+        let user = await User.findOne({
+          $or: [
+            { oauthId: userInfo.id },
+            { email: userInfo.email }
+          ]
+        });
+
+        if (!user) {
+          user = await User.create({
+            email: userInfo.email,
+            password: null,
+            oauthProvider: 'google',
+            oauthId: userInfo.id,
+            firstName: userInfo.given_name,
+            lastName: userInfo.family_name,
+          });
+        } else {
+          // Update existing user with Google info if not already set
+          if (!user.oauthId) {
+            user.oauthProvider = 'google';
+            user.oauthId = userInfo.id;
+            await user.save();
+          }
+        }
+
+        const response = await generateTokensAndReturnUser(user);
+        return res.json(response);
+
+      } catch (error: unknown) {
+        console.error('Google OAuth error:', error);
+        return res.status(400).json({ message: 'Google authentication failed. Please try again.' });
+      }
+    }
+
+    // Handle Pythagora OAuth for multi_oauth mode
+    if (oauthProvider === 'pythagora') {
+      if (!PYTHAGORA_IDP_URL || !OAUTH_CLIENT_ID || !OAUTH_CLIENT_SECRET) {
+        return res.status(500).json({ message: 'Pythagora OAuth not configured' });
+      }
+
+      try {
+        const client = await getOidcClient();
+        const tokenSet = await client.callback(
+          redirectUri,
+          { code: code as string }
+        );
+        const claims = tokenSet.claims();
+
+        if (!claims.sub) {
+          return res.status(400).json({ message: 'Invalid claims in ID token' });
+        }
+
+        let user = await User.findOne({ oauthId: claims.sub });
+        if (!user) {
+          let email = claims.email;
+
+          if (!email) {
+            try {
+              const userinfo = await client.userinfo(tokenSet.access_token!);
+              email = userinfo.email;
+            } catch (err) {
+              console.error('Failed to get user info:', err);
+              return res.status(400).json({ message: 'Failed to fetch user info' });
+            }
+          }
+          if (!email) {
+            return res.status(400).json({ message: 'No email found in user info' });
+          }
+
+          user = await User.findOne({ email: email as string });
+          if (user) {
+            user.oauthProvider = 'pythagora';
+            user.oauthId = claims.sub;
+            await user.save();
+          } else {
+            user = await User.create({
+              email: email as string,
+              password: null,
+              oauthProvider: 'pythagora',
+              oauthId: claims.sub
+            });
+          }
+        }
+        const response = await generateTokensAndReturnUser(user);
+        return res.json(response);
+      } catch (error: unknown) {
+        console.error('Pythagora OAuth token exchange error:', error);
+        return res.status(400).json({ message: 'Authentication failed. Please try again.' });
+      }
+    }
+
+    return res.status(400).json({ message: 'Invalid OAuth provider' });
   });
 }
 

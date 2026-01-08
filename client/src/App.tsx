@@ -16,6 +16,9 @@ import { MachineryDetail } from "./pages/MachineryDetail"
 import { Cart } from "./pages/Cart"
 import { Checkout } from "./pages/Checkout"
 import { News } from "./pages/News"
+import { NewsDetail } from "./pages/NewsDetail"
+import { Privacy } from "./pages/Privacy"
+import { Terms } from "./pages/Terms"
 import { Contact } from "./pages/Contact"
 import { About } from "./pages/About"
 import ChatWidget from "./components/ChatWidget"
@@ -47,16 +50,19 @@ function App() {
             <Routes>
               <Route path="/login" element={<Login />} />
               <Route path="/register" element={<Register />} />
-              <Route path="/" element={<ProtectedRoute> <Layout><Home /></Layout> </ProtectedRoute>} />
-              <Route path="/products" element={<ProtectedRoute> <Layout><Products /></Layout> </ProtectedRoute>} />
-              <Route path="/products/:id" element={<ProtectedRoute> <Layout><ProductDetail /></Layout> </ProtectedRoute>} />
-              <Route path="/machinery" element={<ProtectedRoute> <Layout><MachineryPage /></Layout> </ProtectedRoute>} />
-              <Route path="/machinery/:id" element={<ProtectedRoute> <Layout><MachineryDetail /></Layout> </ProtectedRoute>} />
-              <Route path="/cart" element={<ProtectedRoute> <Layout><Cart /></Layout> </ProtectedRoute>} />
+              <Route path="/" element={<Layout><Home /></Layout>} />
+              <Route path="/products" element={<Layout><Products /></Layout>} />
+              <Route path="/products/:id" element={<Layout><ProductDetail /></Layout>} />
+              <Route path="/machinery" element={<Layout><MachineryPage /></Layout>} />
+              <Route path="/machinery/:id" element={<Layout><MachineryDetail /></Layout>} />
+              <Route path="/cart" element={<Layout><Cart /></Layout>} />
               <Route path="/checkout" element={<ProtectedRoute> <Layout><Checkout /></Layout> </ProtectedRoute>} />
-              <Route path="/news" element={<ProtectedRoute> <Layout><News /></Layout> </ProtectedRoute>} />
-              <Route path="/contact" element={<ProtectedRoute> <Layout><Contact /></Layout> </ProtectedRoute>} />
-              <Route path="/about" element={<ProtectedRoute> <Layout><About /></Layout> </ProtectedRoute>} />
+              <Route path="/news" element={<Layout><News /></Layout>} />
+              <Route path="/news/:id" element={<Layout><NewsDetail /></Layout>} />
+              <Route path="/privacy" element={<Privacy />} />
+              <Route path="/terms" element={<Terms />} />
+              <Route path="/contact" element={<Layout><Contact /></Layout>} />
+              <Route path="/about" element={<Layout><About /></Layout>} />
 
               {/* Admin Routes */}
               <Route path="/admin" element={<AdminProtectedRoute> <AdminLayout><AdminDashboard /></AdminLayout> </AdminProtectedRoute>} />

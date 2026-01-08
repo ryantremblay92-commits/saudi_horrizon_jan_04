@@ -1,4 +1,4 @@
-import { LogOut, ShoppingCart, Menu } from "lucide-react"
+import { LogOut, ShoppingCart, Menu, LogIn } from "lucide-react"
 import { Button } from "./ui/button"
 import { ThemeToggle } from "./ui/theme-toggle"
 import { useAuth } from "@/contexts/AuthContext"
@@ -14,7 +14,7 @@ import {
 import { getCart } from "@/api/cart"
 
 export function Header() {
-  const { logout } = useAuth()
+  const { logout, isAuthenticated } = useAuth()
   const navigate = useNavigate()
   const { t } = useTranslation()
   const [cartCount, setCartCount] = useState(getCart().length)
@@ -74,9 +74,15 @@ export function Header() {
           </Button>
           <LanguageSwitcher />
           <ThemeToggle />
-          <Button variant="ghost" size="icon" onClick={handleLogout}>
-            <LogOut className="h-5 w-5" />
-          </Button>
+          {isAuthenticated ? (
+            <Button variant="ghost" size="icon" onClick={handleLogout}>
+              <LogOut className="h-5 w-5" />
+            </Button>
+          ) : (
+            <Button variant="ghost" size="icon" onClick={() => navigate("/login")}>
+              <LogIn className="h-5 w-5" />
+            </Button>
+          )}
 
           {/* Mobile Menu */}
           <Sheet>

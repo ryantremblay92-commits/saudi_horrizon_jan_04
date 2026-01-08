@@ -47,7 +47,7 @@ export const Cart: React.FC = () => {
   const total = subtotal + tax;
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 to-slate-100 py-8">
+    <div className="min-h-screen bg-background py-8">
       <div className="max-w-6xl mx-auto px-4">
         {/* Breadcrumb */}
         <Breadcrumb className="mb-8">
@@ -80,7 +80,7 @@ export const Cart: React.FC = () => {
                       <div className="flex-1">
                         <h3 className="font-semibold text-lg">{item.name}</h3>
                         <p className="text-sm text-muted-foreground mb-2">{item.sku}</p>
-                        <p className="text-lg font-bold text-blue-600">
+                        <p className="text-lg font-bold text-primary">
                           ${item.price.toLocaleString()}
                         </p>
                       </div>
@@ -148,13 +148,13 @@ export const Cart: React.FC = () => {
                     </div>
                     <div className="border-t pt-2 flex justify-between font-bold text-lg">
                       <span>Total</span>
-                      <span className="text-blue-600">${total.toLocaleString()}</span>
+                      <span className="text-primary">${total.toLocaleString()}</span>
                     </div>
                   </div>
 
                   <div className="space-y-2 pt-4">
                     <Button
-                      className="w-full bg-blue-600 hover:bg-blue-700"
+                      className="w-full"
                       onClick={() => navigate('/checkout')}
                     >
                       Proceed to Checkout
@@ -191,11 +191,10 @@ export const Cart: React.FC = () => {
           <div className="text-center py-12">
             <ShoppingCart className="w-16 h-16 mx-auto text-slate-300 mb-4" />
             <h2 className="text-2xl font-semibold mb-2">Your basket is empty</h2>
-            <p className="text-slate-600 mb-6">
+            <p className="text-muted-foreground mb-6">
               Start shopping to add items to your basket
             </p>
             <Button
-              className="bg-blue-600 hover:bg-blue-700"
               onClick={() => navigate('/products')}
             >
               Browse Products

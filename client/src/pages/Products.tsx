@@ -1,14 +1,16 @@
 import React, { useEffect, useState } from 'react';
 import { useSearchParams, useNavigate } from 'react-router-dom';
+import { motion } from 'framer-motion';
 import { Button } from '@/components/ui/button';
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from '@/components/ui/breadcrumb';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
-import { Grid3x3, List } from 'lucide-react';
+import { Grid3x3, List, Loader2 } from 'lucide-react';
 import { getProducts, Product } from '@/api/products';
 import { ProductCard } from '@/components/ProductCard';
 import { FilterSidebar, FilterState } from '@/components/FilterSidebar';
 import { QuickInquiryDialog } from '@/components/QuickInquiryDialog';
+import { ShimmerGrid } from '@/components/ui/shimmer';
 import { addToCart } from '@/api/cart';
 import { useToast } from '@/hooks/useToast';
 
@@ -30,9 +32,11 @@ export const Products: React.FC = () => {
     productName: '',
     productId: '',
   });
+  const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
     const loadProducts = async () => {
+      setIsLoading(true);
       console.log('🛍️ [DEBUG] Products: Starting to load products');
       try {
         console.log('🔗 [DEBUG] Products: Making API call to getProducts()');
@@ -56,6 +60,8 @@ export const Products: React.FC = () => {
           description: 'Failed to load products',
           variant: 'destructive',
         });
+      } finally {
+        setIsLoading(false);
       }
     };
 
@@ -129,7 +135,7 @@ export const Products: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 to-slate-100 py-8">
+    <div className="min-h-screen bg-background py-8">
       <div className="max-w-7xl mx-auto px-4">
         {/* Breadcrumb */}
         <Breadcrumb className="mb-8">
@@ -155,7 +161,7 @@ export const Products: React.FC = () => {
             {/* Header */}
             <div className="mb-8 space-y-4">
               <h1 className="text-3xl font-bold">Spare Parts</h1>
-              <p className="text-slate-600">
+              <p className="text-muted-foreground">
                 Showing {filteredProducts.length} of {products.length} products
               </p>
 
@@ -187,29 +193,47 @@ export const Products: React.FC = () => {
               </div>
             </div>
 
-            {/* Products Grid */}
-            {filteredProducts.length > 0 ? (
-              <div className={viewMode === 'grid' ? 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6' : 'space-y-4'}>
-                {filteredProducts.map((product) => (
-                  <ProductCard
-                    key={product._id}
-                    product={product}
-                    onAddToCart={handleAddToCart}
-                    onQuickInquiry={handleQuickInquiry}
-                  />
-                ))}
-              </div>
+            {/* Loading State */}
+            {isLoading ? (
+              <ShimmerGrid count={6} />
             ) : (
-              <div className="text-center py-12">
-                <p className="text-lg text-slate-600">No products found matching your filters</p>
-                <Button
-                  variant="outline"
-                  className="mt-4"
-                  onClick={() => setFilters({ brands: [], priceRange: [0, 10000], search: '' })}
-                >
-                  Clear Filters
-                </Button>
-              </div>
+              <>
+                {/* Products Grid */}
+                {filteredProducts.length > 0 ? (
+                  <motion.div
+                    className={viewMode === 'grid' ? 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6' : 'space-y-4'}
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    transition={{ duration: 0.3 }}
+                  >
+                    {filteredProducts.map((product, index) => (
+                      <ProductCard
+                        key={product._id}
+                        product={product}
+                        onAddToCart={handleAddToCart}
+                        onQuickInquiry={handleQuickInquiry}
+                        index={index}
+                      />
+                    ))}
+                  </motion.div>
+                ) : (
+                  <motion.div
+                    className="text-center py-12"
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.5 }}
+                  >
+                    <p className="text-lg text-muted-foreground">No products found matching your filters</p>
+                    <Button
+                      variant="outline"
+                      className="mt-4"
+                      onClick={() => setFilters({ brands: [], priceRange: [0, 10000], search: '' })}
+                    >
+                      Clear Filters
+                    </Button>
+                  </motion.div>
+                )}
+              </>
             )}
           </div>
         </div>

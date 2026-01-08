@@ -2,14 +2,20 @@ import { createContext, useContext, useState, useEffect, ReactNode } from "react
 import { login as apiLogin, register as apiRegister, getAuthConfig } from "../api/auth";
 import { User } from "@shared/types/user";
 
-type AuthStrategy = 'email' | 'pythagora_oauth';
+type AuthStrategy = 'email' | 'pythagora_oauth' | 'google_oauth' | 'multi_oauth';
+
+type OAuthProvider = {
+  name: string;
+  authorizeUrl: string;
+  clientId: string;
+  scope: string;
+  icon?: string;
+};
 
 type AuthConfig = {
   strategy: AuthStrategy;
   oauth?: {
-    authorizeUrl: string;
-    clientId: string;
-    scope: string;
+    [key: string]: OAuthProvider;
   };
 };
 
@@ -19,7 +25,7 @@ type AuthContextType = {
   authStrategy: AuthStrategy | null;
   authConfig: AuthConfig | null;
   login: (email: string, password: string) => Promise<void>;
-  loginWithOAuth: () => void;
+  loginWithOAuth: (provider?: string) => void;
   register: (email: string, password: string) => Promise<void>;
   logout: () => void;
   setAuthData: (accessToken: string, refreshToken: string, userData: User) => void;
@@ -116,15 +122,45 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
   };
 
-  const loginWithOAuth = () => {
+  const loginWithOAuth = (provider = 'default') => {
     if (!authConfig?.oauth) {
       throw new Error('OAuth not configured');
     }
 
-    const { authorizeUrl, clientId, scope } = authConfig.oauth;
+    // Handle single OAuth provider (backward compatibility)
+    if (authConfig.strategy === 'pythagora_oauth' || authConfig.strategy === 'google_oauth') {
+      const oauthConfig = authConfig.oauth as any;
+      const { authorizeUrl, clientId, scope } = oauthConfig;
 
+      const redirectUri = `${window.location.origin}/login`;
+      const state = Math.random().toString(36).substring(7);
+
+      const params = new URLSearchParams({
+        response_type: 'code',
+        client_id: clientId,
+        redirect_uri: redirectUri,
+        scope: scope,
+        state: state
+      });
+
+      if (authConfig.strategy === 'google_oauth') {
+        params.set('access_type', 'offline');
+        params.set('prompt', 'consent');
+      }
+
+      window.location.href = `${authorizeUrl}?${params.toString()}`;
+      return;
+    }
+
+    // Handle multiple OAuth providers
+    const oauthProvider = authConfig.oauth[provider];
+    if (!oauthProvider) {
+      throw new Error(`OAuth provider '${provider}' not configured`);
+    }
+
+    const { authorizeUrl, clientId, scope } = oauthProvider;
     const redirectUri = `${window.location.origin}/login`;
-    const state = Math.random().toString(36).substring(7);
+    const state = `${provider}:${Math.random().toString(36).substring(7)}`;
 
     const params = new URLSearchParams({
       response_type: 'code',
@@ -133,6 +169,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       scope: scope,
       state: state
     });
+
+    // Google-specific parameters
+    if (provider === 'google') {
+      params.set('access_type', 'offline');
+      params.set('prompt', 'consent');
+    }
+
     window.location.href = `${authorizeUrl}?${params.toString()}`;
   };
 

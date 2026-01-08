@@ -23,7 +23,7 @@ export default defineConfig({
       '.pythagora.ai'
     ],
     watch: {
-      ignored: ['**/node_modules/**', '**/dist/**', '**/public/**', '**/log/**']
+      ignored: ['**/node_modules/**', '**/dist/**', '**/log/**']
     },
     hmr: {
       overlay: false // Disable Vite overlay to get console errors, BUT this also disables the error overlay in the browser
