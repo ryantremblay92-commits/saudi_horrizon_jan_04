@@ -3,7 +3,7 @@ import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from './ui/card';
 import { Button } from './ui/button';
 import { Badge } from './ui/badge';
-import { Eye, Sparkles, MapPin, Calendar } from 'lucide-react';
+import { Eye, MapPin, Calendar } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { Machinery } from '@/api/machinery';
 
@@ -78,7 +78,7 @@ export const MachineryCard: React.FC<MachineryCardProps> = ({
   const conditionColor = {
     New: 'bg-green-500 hover:bg-green-600',
     Used: 'bg-yellow-500 hover:bg-yellow-600',
-    Refurbished: 'bg-blue-500 hover:bg-blue-600',
+    Refurbished: 'bg-primary hover:bg-primary/90',
   };
 
   return (
@@ -103,16 +103,16 @@ export const MachineryCard: React.FC<MachineryCardProps> = ({
         className="absolute inset-0 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"
         animate={{
           background: isHovered
-            ? `radial-gradient(circle at ${mousePosition.x}px ${mousePosition.y}px, rgba(59, 130, 246, 0.1) 0%, transparent 50%)`
+            ? `radial-gradient(circle at ${mousePosition.x}px ${mousePosition.y}px, rgba(255, 193, 7, 0.1) 0%, transparent 50%)`
             : 'transparent',
         }}
       />
 
-      <Card className="relative overflow-hidden border-0 shadow-md hover:shadow-2xl transition-all duration-500 bg-card backdrop-blur-sm">
+      <Card className="relative overflow-hidden border-0 shadow-md hover:shadow-xl transition-all duration-300 bg-gray-800">
         {/* Animated gradient border */}
-        <div className="absolute inset-0 rounded-lg bg-gradient-to-r from-blue-500/20 via-purple-500/20 to-blue-500/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+        <div className="absolute inset-0 rounded-lg bg-gradient-to-r from-primary/20 via-yellow-500/20 to-primary/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
 
-        {/* Image section with enhanced effects */}
+        {/* Image section */}
         <div className="relative overflow-hidden bg-gradient-to-br from-slate-50 to-slate-100 h-48">
           <motion.img
             src={machinery.image}
@@ -125,45 +125,16 @@ export const MachineryCard: React.FC<MachineryCardProps> = ({
           {/* Overlay gradient */}
           <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
 
-          {/* Condition badge with glow effect */}
+          {/* Condition badge */}
           <motion.div
             initial={{ scale: 0 }}
             animate={{ scale: 1 }}
             transition={{ delay: 0.2 }}
             className="absolute top-3 right-3"
           >
-            <Badge className={`${conditionColor[machinery.condition]} shadow-lg border-2 border-white/50 backdrop-blur-sm`}>
-              <Sparkles className="w-3 h-3 mr-1" />
+            <Badge className={`${conditionColor[machinery.condition]} shadow-lg`}>
               {machinery.condition}
             </Badge>
-          </motion.div>
-
-          {/* Floating particles effect */}
-          <motion.div
-            className="absolute inset-0 pointer-events-none"
-            initial={{ opacity: 0 }}
-            whileHover={{ opacity: 1 }}
-          >
-            {[...Array(3)].map((_, i) => (
-              <motion.div
-                key={i}
-                className="absolute w-2 h-2 bg-orange-400 rounded-full"
-                initial={{
-                  x: Math.random() * 100 + '%',
-                  y: Math.random() * 100 + '%',
-                  scale: 0,
-                }}
-                animate={{
-                  scale: [0, 1, 0],
-                  y: [null, '-20px'],
-                }}
-                transition={{
-                  duration: 2,
-                  repeat: Infinity,
-                  delay: i * 0.3,
-                }}
-              />
-            ))}
           </motion.div>
         </div>
 
@@ -175,7 +146,7 @@ export const MachineryCard: React.FC<MachineryCardProps> = ({
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: 0.3 }}
               >
-                <CardTitle className="text-sm font-semibold line-clamp-2 group-hover:text-blue-600 transition-colors duration-300">
+                <CardTitle className="text-sm font-semibold line-clamp-2 group-hover:text-yellow-500 transition-colors duration-300 text-white">
                   {machinery.name}
                 </CardTitle>
               </motion.div>
@@ -184,8 +155,8 @@ export const MachineryCard: React.FC<MachineryCardProps> = ({
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: 0.4 }}
               >
-                <CardDescription className="text-xs mt-1 text-muted-foreground">
-                  {machinery.brand} • {machinery.year}
+                <CardDescription className="text-xs mt-1 text-gray-300">
+                  {machinery.brand} • {machinery.model}
                 </CardDescription>
               </motion.div>
             </div>
@@ -201,7 +172,7 @@ export const MachineryCard: React.FC<MachineryCardProps> = ({
           >
             <div className="flex items-center justify-between">
               <motion.span
-                className="text-lg font-bold bg-gradient-to-r from-orange-600 to-red-600 bg-clip-text text-transparent"
+                className="text-lg font-bold text-primary"
                 whileHover={{ scale: 1.05 }}
                 transition={{ duration: 0.2 }}
               >
@@ -209,21 +180,21 @@ export const MachineryCard: React.FC<MachineryCardProps> = ({
               </motion.span>
               <div className="flex items-center gap-1">
                 <motion.span
-                  className="text-sm font-medium text-amber-500"
+                  className="text-sm font-medium text-yellow-500"
                   whileHover={{ scale: 1.1 }}
                 >
                   ⭐ {machinery.rating}
                 </motion.span>
-                <span className="text-xs text-muted-foreground">({machinery.reviews})</span>
+                <span className="text-xs text-gray-300">({machinery.reviews})</span>
               </div>
             </div>
 
             <div className="space-y-1">
-              <div className="flex items-center gap-2 text-xs text-muted-foreground">
+              <div className="flex items-center gap-2 text-xs text-gray-300">
                 <MapPin className="w-3 h-3" />
                 <span>{machinery.location}</span>
               </div>
-              <div className="flex items-center gap-2 text-xs text-muted-foreground">
+              <div className="flex items-center gap-2 text-xs text-gray-300">
                 <Calendar className="w-3 h-3" />
                 <span>Year {machinery.year}</span>
               </div>
@@ -236,7 +207,7 @@ export const MachineryCard: React.FC<MachineryCardProps> = ({
             <Button
               size="sm"
               variant="outline"
-              className="flex-1 border-slate-300 hover:border-blue-400 hover:bg-blue-50 transition-all duration-300"
+              className="flex-1 border-input hover:border-primary hover:bg-primary/5 transition-all duration-300"
               onClick={() => navigate(`/machinery/${machinery._id}`)}
             >
               <Eye className="w-4 h-4 mr-1" />
@@ -247,7 +218,7 @@ export const MachineryCard: React.FC<MachineryCardProps> = ({
           <motion.div variants={buttonVariants} whileHover="hover" whileTap="tap">
             <Button
               size="sm"
-              className="flex-1 bg-gradient-to-r from-orange-600 to-red-600 hover:from-orange-700 hover:to-red-700 shadow-lg hover:shadow-xl transition-all duration-300"
+              className="flex-1 btn-industrial"
               onClick={() => onQuickInquiry(machinery)}
             >
               Quote

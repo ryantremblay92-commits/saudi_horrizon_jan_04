@@ -10,7 +10,7 @@ interface WhatsAppButtonProps {
 
 export const WhatsAppButton: React.FC<WhatsAppButtonProps> = ({
   message = 'Hi, I am interested in your products',
-  phoneNumber = '971501234567',
+  phoneNumber = '966570196677',
   className = '',
 }) => {
   const handleWhatsApp = () => {

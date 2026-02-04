@@ -116,7 +116,7 @@ export const ProductDetail: React.FC = () => {
   }
 
   return (
-    <div className="min-h-screen bg-background py-8">
+    <div className="min-h-screen bg-gray-900 text-white py-8">
       <div className="max-w-6xl mx-auto px-4">
         {/* Breadcrumb */}
         <Breadcrumb className="mb-8">
@@ -150,29 +150,32 @@ export const ProductDetail: React.FC = () => {
           <div className="space-y-4">
             <div className="bg-gradient-to-br from-slate-100 to-slate-200 rounded-lg overflow-hidden h-96">
               <img
-                src={product.images && product.images.length > 0 ? product.images[selectedImage] : '/placeholder-image.png'}
+                src={product.image || '/placeholder-image.png'}
                 alt={product.name}
                 className="w-full h-full object-cover"
               />
             </div>
-            <div className="flex gap-2 overflow-x-auto">
-              {product.images && product.images.map((image, idx) => (
-                <button
-                  key={idx}
-                  onClick={() => setSelectedImage(idx)}
-                  className={`w-20 h-20 rounded-lg overflow-hidden border-2 transition-all ${selectedImage === idx
-                    ? 'border-primary'
-                    : 'border-slate-200 hover:border-slate-300'
-                    }`}
-                >
-                  <img
-                    src={image}
-                    alt={`${product.name} ${idx}`}
-                    className="w-full h-full object-cover"
-                  />
-                </button>
-              ))}
-            </div>
+            {/* Thumbnail gallery if multiple images exist */}
+            {Array.isArray(product.image) && product.image.length > 1 && (
+              <div className="flex gap-2 overflow-x-auto">
+                {product.image.map((img, idx) => (
+                  <button
+                    key={idx}
+                    onClick={() => setSelectedImage(idx)}
+                    className={`w-20 h-20 rounded-lg overflow-hidden border-2 transition-all ${selectedImage === idx
+                      ? 'border-primary'
+                      : 'border-slate-200 hover:border-slate-300'
+                      }`}
+                  >
+                    <img
+                      src={img}
+                      alt={`${product.name} ${idx}`}
+                      className="w-full h-full object-cover"
+                    />
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
 
           {/* Product Info */}
@@ -272,11 +275,21 @@ export const ProductDetail: React.FC = () => {
                   </div>
                   <div>
                     <p className="text-sm text-muted-foreground">OEM Code</p>
-                    <p className="font-semibold">{product.oemCode}</p>
+                    <p className="font-semibold">{product.oemCode || '-'}</p>
                   </div>
                   <div>
                     <p className="text-sm text-muted-foreground">Category</p>
                     <p className="font-semibold">{product.category}</p>
+                  </div>
+                  {product.subcategory && (
+                    <div>
+                      <p className="text-sm text-muted-foreground">Subcategory</p>
+                      <p className="font-semibold">{product.subcategory}</p>
+                    </div>
+                  )}
+                  <div>
+                    <p className="text-sm text-muted-foreground">Availability</p>
+                    <p className="font-semibold">{product.stock > 0 ? `${product.stock} in stock` : 'Out of stock'}</p>
                   </div>
                 </div>
               </CardContent>
@@ -296,14 +309,18 @@ export const ProductDetail: React.FC = () => {
             <TabsContent value="specs" className="mt-6">
               <Card>
                 <CardContent className="pt-6">
-                  <div className="space-y-4">
-                    {Object.entries(product.specs || {}).map(([key, value]) => (
-                      <div key={key} className="flex justify-between py-2 border-b last:border-0">
-                        <span className="font-medium text-muted-foreground">{key}</span>
-                        <span className="font-semibold">{value}</span>
-                      </div>
-                    ))}
-                  </div>
+                  {product.specs && Object.keys(product.specs).length > 0 ? (
+                    <div className="space-y-4">
+                      {Object.entries(product.specs).map(([key, value]) => (
+                        <div key={key} className="flex justify-between py-2 border-b last:border-0">
+                          <span className="font-medium text-muted-foreground capitalize">{key}</span>
+                          <span className="font-semibold">{String(value)}</span>
+                        </div>
+                      ))}
+                    </div>
+                  ) : (
+                    <p className="text-muted-foreground">No specifications available for this product.</p>
+                  )}
                 </CardContent>
               </Card>
             </TabsContent>

@@ -8,11 +8,9 @@ const __dirname = path.dirname(__filename);
 
 const seedProducts = async () => {
     try {
-        const count = await Product.countDocuments();
-        if (count > 0) {
-            console.log('Products already seeded. Skipping.');
-            return;
-        }
+        // Force delete existing products
+        await Product.deleteMany({});
+        console.log('Cleared existing products.');
 
         const jsonPath = path.resolve(__dirname, '../../products.json');
         if (!fs.existsSync(jsonPath)) {

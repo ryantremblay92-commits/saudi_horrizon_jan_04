@@ -3,7 +3,7 @@ import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from './ui/card';
 import { Button } from './ui/button';
 import { Badge } from './ui/badge';
-import { ShoppingCart, Eye, Sparkles } from 'lucide-react';
+import { ShoppingCart, Eye } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { Product } from '@/api/products';
 
@@ -88,7 +88,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
         rotateY,
         transformStyle: "preserve-3d",
       }}
-      whileHover={{ scale: 1.02 }}
+      whileHover={{ scale: 1.02, translateY: -4 }}
       onMouseMove={handleMouseMove}
       onHoverStart={() => setIsHovered(true)}
       onHoverEnd={handleMouseLeave}
@@ -99,19 +99,19 @@ export const ProductCard: React.FC<ProductCardProps> = ({
         className="absolute inset-0 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"
         animate={{
           background: isHovered
-            ? `radial-gradient(circle at ${mousePosition.x}px ${mousePosition.y}px, rgba(59, 130, 246, 0.1) 0%, transparent 50%)`
+            ? `radial-gradient(circle at ${mousePosition.x}px ${mousePosition.y}px, rgba(255, 107, 0, 0.1) 0%, transparent 50%)`
             : 'transparent',
         }}
       />
 
-      <Card className="relative overflow-hidden border-0 shadow-md hover:shadow-2xl transition-all duration-500 bg-card backdrop-blur-sm">
+      <Card className="relative overflow-hidden border-0 shadow-md hover:shadow-xl transition-all duration-300 bg-gray-800">
         {/* Animated gradient border */}
-        <div className="absolute inset-0 rounded-lg bg-gradient-to-r from-blue-500/20 via-purple-500/20 to-blue-500/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+        <div className="absolute inset-0 rounded-lg bg-gradient-to-r from-primary/20 via-orange-500/20 to-primary/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
 
-        {/* Image section with enhanced effects */}
+        {/* Image section */}
         <div className="relative overflow-hidden bg-gradient-to-br from-slate-50 to-slate-100 h-48">
           <motion.img
-            src={product.image}
+            src={product.image || '/placeholder-image.png'}
             alt={product.name}
             className="w-full h-full object-cover"
             whileHover={{ scale: 1.1 }}
@@ -121,7 +121,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
           {/* Overlay gradient */}
           <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
 
-          {/* Stock badge with glow effect */}
+          {/* Stock badge */}
           {product.inStock && (
             <motion.div
               initial={{ scale: 0 }}
@@ -129,40 +129,11 @@ export const ProductCard: React.FC<ProductCardProps> = ({
               transition={{ delay: 0.2 }}
               className="absolute top-3 right-3"
             >
-              <Badge className="bg-green-500 hover:bg-green-600 shadow-lg border-2 border-white/50 backdrop-blur-sm">
-                <Sparkles className="w-3 h-3 mr-1" />
+              <Badge className="bg-green-500 hover:bg-green-600 shadow-lg">
                 In Stock
               </Badge>
             </motion.div>
           )}
-
-          {/* Floating particles effect */}
-          <motion.div
-            className="absolute inset-0 pointer-events-none"
-            initial={{ opacity: 0 }}
-            whileHover={{ opacity: 1 }}
-          >
-            {[...Array(3)].map((_, i) => (
-              <motion.div
-                key={i}
-                className="absolute w-2 h-2 bg-blue-400 rounded-full"
-                initial={{
-                  x: Math.random() * 100 + '%',
-                  y: Math.random() * 100 + '%',
-                  scale: 0,
-                }}
-                animate={{
-                  scale: [0, 1, 0],
-                  y: [null, '-20px'],
-                }}
-                transition={{
-                  duration: 2,
-                  repeat: Infinity,
-                  delay: i * 0.3,
-                }}
-              />
-            ))}
-          </motion.div>
         </div>
 
         <CardHeader className="pb-3 relative z-10">
@@ -173,7 +144,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: 0.3 }}
               >
-                <CardTitle className="text-sm font-semibold line-clamp-2 group-hover:text-blue-600 transition-colors duration-300">
+                <CardTitle className="text-sm font-semibold line-clamp-2 group-hover:text-primary transition-colors duration-300 text-white">
                   {product.name}
                 </CardTitle>
               </motion.div>
@@ -182,9 +153,19 @@ export const ProductCard: React.FC<ProductCardProps> = ({
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: 0.4 }}
               >
-                <CardDescription className="text-xs mt-1 text-muted-foreground">
-                  {product.brand} • {product.sku}
+                <CardDescription className="text-xs mt-1 text-gray-300">
+                  {product.brand} • {product.category}
                 </CardDescription>
+                {product.sku && (
+                  <CardDescription className="text-xs mt-1 text-gray-400">
+                    SKU: {product.sku}
+                  </CardDescription>
+                )}
+                {product.oemCode && (
+                  <CardDescription className="text-xs mt-1 text-primary font-medium">
+                    OEM: {product.oemCode}
+                  </CardDescription>
+                )}
               </motion.div>
             </div>
           </div>
@@ -199,7 +180,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
           >
             <div className="flex items-center justify-between">
               <motion.span
-                className="text-lg font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent"
+                className="text-lg font-bold text-primary"
                 whileHover={{ scale: 1.05 }}
                 transition={{ duration: 0.2 }}
               >
@@ -207,17 +188,17 @@ export const ProductCard: React.FC<ProductCardProps> = ({
               </motion.span>
               <div className="flex items-center gap-1">
                 <motion.span
-                  className="text-sm font-medium text-amber-500"
+                  className="text-sm font-medium text-primary"
                   whileHover={{ scale: 1.1 }}
                 >
                   ⭐ {product.rating}
                 </motion.span>
-                <span className="text-xs text-muted-foreground">({product.reviews})</span>
+                <span className="text-xs text-gray-300">({product.reviews})</span>
               </div>
             </div>
-            <p className="text-xs text-muted-foreground line-clamp-2">
+            <div className="text-xs text-gray-300 line-clamp-2">
               {product.description}
-            </p>
+            </div>
           </motion.div>
         </CardContent>
 
@@ -226,7 +207,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
             <Button
               size="sm"
               variant="outline"
-              className="flex-1 border-slate-300 hover:border-blue-400 hover:bg-blue-50 transition-all duration-300"
+              className="flex-1 border-input hover:border-primary hover:bg-primary/5 transition-all duration-300"
               onClick={() => navigate(`/products/${product._id}`)}
             >
               <Eye className="w-4 h-4 mr-1" />
@@ -237,7 +218,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
           <motion.div variants={buttonVariants} whileHover="hover" whileTap="tap">
             <Button
               size="sm"
-              className="flex-1 bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 shadow-lg hover:shadow-xl transition-all duration-300"
+              className="flex-1 bg-primary hover:bg-primary/90"
               onClick={() => onAddToCart(product)}
             >
               <ShoppingCart className="w-4 h-4 mr-1" />

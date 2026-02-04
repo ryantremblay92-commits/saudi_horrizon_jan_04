@@ -1,13 +1,59 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Saudi Horizon</title>
-    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Saudi Horizon</title>
+  <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+  <script>
+    // Simple zoom detection without blocking scroll
+    (function () {
+      function setupZoomHandler() {
+        const html = document.documentElement;
+
+        function getZoomLevel() {
+          return window.devicePixelRatio || 1;
+        }
+
+        function adjustLayoutForZoom() {
+          const zoom = getZoomLevel();
+          // Only apply scale if zoom is significantly different from 1
+          if (zoom < 0.8 || zoom > 1.2) {
+            const scale = 1 / zoom;
+            html.style.transform = `scale(${scale})`;
+            html.style.transformOrigin = 'top left';
+            html.style.width = `${100 / scale}%`;
+            html.style.minHeight = `${100 / scale}%`;
+          } else {
+            html.style.transform = '';
+            html.style.transformOrigin = '';
+            html.style.width = '';
+            html.style.minHeight = '';
+          }
+        }
+
+        // Run on load and resize
+        window.addEventListener('load', adjustLayoutForZoom);
+        window.addEventListener('resize', adjustLayoutForZoom);
+        window.addEventListener('orientationchange', adjustLayoutForZoom);
+
+        // Run immediately
+        adjustLayoutForZoom();
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', setupZoomHandler);
+      } else {
+        setupZoomHandler();
+      }
+    })();
+  </script>
+</head>
+
+<body>
+  <div id="root"></div>
+  <script type="module" src="/src/main.tsx"></script>
+</body>
+
 </html>

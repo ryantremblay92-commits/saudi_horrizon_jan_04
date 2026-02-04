@@ -200,7 +200,7 @@ export const Checkout: React.FC = () => {
           </BreadcrumbList>
         </Breadcrumb>
 
-        <h1 className="text-3xl font-bold mb-8">
+        <h1 className="text-3xl font-bold mb-8 text-white">
           {isQuoteFlow ? 'Request a Quote' : 'Checkout'}
         </h1>
 

@@ -1,22 +1,22 @@
-import React, { useState, useEffect } from 'react';
-import { 
-  Search, 
-  Filter, 
-  Download, 
-  Plus, 
-  Edit3, 
-  Trash2,
-  Eye,
-  CheckSquare,
-  Square,
+import { useState, useEffect } from 'react';
+import {
+  Search,
+  Download,
+  Edit3,
   Package,
   AlertTriangle,
-  TrendingUp,
-  TrendingDown,
+  CheckSquare,
+  Square,
+  ChevronLeft,
+  ChevronRight,
+  ChevronsLeft,
+  ChevronsRight,
   X
 } from 'lucide-react';
 import { getAdminProducts, updateProduct, exportProducts } from '@/api/admin';
 import type { Product } from '@/api/admin';
+import { Button } from '@/components/ui/button';
+import { StatusBadge } from '@/components/admin/StatusBadge';
 
 interface StockAlert {
   id: string;
@@ -37,8 +37,6 @@ export function AdminInventory() {
   const [stockFilter, setStockFilter] = useState('all');
   const [selectedProducts, setSelectedProducts] = useState<Set<string>>(new Set());
   const [showBulkActions, setShowBulkActions] = useState(false);
-  const [editingProduct, setEditingProduct] = useState<Product | null>(null);
-  const [showEditModal, setShowEditModal] = useState(false);
   const [currentPage, setCurrentPage] = useState(1);
   const [productsPerPage] = useState(10);
   const [stockAlerts, setStockAlerts] = useState<StockAlert[]>([]);
@@ -68,10 +66,10 @@ export function AdminInventory() {
 
   const generateStockAlerts = (products: Product[]) => {
     const alerts: StockAlert[] = [];
-    
+
     products.forEach(product => {
-      const reorderPoint = Math.floor(product.stock * 0.1); // 10% reorder point
-      
+      const reorderPoint = Math.floor(product.stock * 0.1);
+
       if (product.stock === 0) {
         alerts.push({
           id: `out-${product._id}`,
@@ -104,23 +102,21 @@ export function AdminInventory() {
         });
       }
     });
-    
+
     setStockAlerts(alerts);
   };
 
   const filterProducts = () => {
     let filtered = products;
 
-    // Search filter
     if (searchTerm) {
-      filtered = filtered.filter(product => 
+      filtered = filtered.filter(product =>
         product.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
         product.sku.toLowerCase().includes(searchTerm.toLowerCase()) ||
         product.category.toLowerCase().includes(searchTerm.toLowerCase())
       );
     }
 
-    // Stock filter
     if (stockFilter !== 'all') {
       filtered = filtered.filter(product => {
         const reorderPoint = Math.floor(product.stock * 0.1);
@@ -191,7 +187,7 @@ export function AdminInventory() {
 
   const getStockStatus = (product: Product) => {
     const reorderPoint = Math.floor(product.stock * 0.1);
-    
+
     if (product.stock === 0) {
       return { status: 'out', color: 'red', label: 'Out of Stock' };
     } else if (product.stock <= reorderPoint) {
@@ -205,21 +201,20 @@ export function AdminInventory() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-gray-50 p-6">
+      <div className="min-h-screen bg-gray-900 p-6">
         <div className="max-w-7xl mx-auto">
           <div className="mb-6">
-            <div className="h-8 bg-gray-200 rounded w-1/4 mb-2 animate-pulse"></div>
-            <div className="h-4 bg-gray-200 rounded w-1/2 animate-pulse"></div>
+            <div className="h-8 bg-gray-700 rounded w-1/4 mb-2 animate-pulse"></div>
+            <div className="h-4 bg-gray-700 rounded w-1/2 animate-pulse"></div>
           </div>
-          <div className="bg-white rounded-lg shadow-sm border border-gray-200">
+          <div className="bg-gray-800 rounded-lg border border-gray-700">
             <div className="p-6">
               <div className="space-y-4">
                 {[...Array(5)].map((_, i) => (
                   <div key={i} className="flex items-center space-x-4">
-                    <div className="w-4 h-4 bg-gray-200 rounded animate-pulse"></div>
-                    <div className="flex-1 h-4 bg-gray-200 rounded animate-pulse"></div>
-                    <div className="w-20 h-4 bg-gray-200 rounded animate-pulse"></div>
-                    <div className="w-16 h-4 bg-gray-200 rounded animate-pulse"></div>
+                    <div className="w-4 h-4 bg-gray-700 rounded animate-pulse"></div>
+                    <div className="flex-1 h-4 bg-gray-700 rounded animate-pulse"></div>
+                    <div className="w-20 h-4 bg-gray-700 rounded animate-pulse"></div>
                   </div>
                 ))}
               </div>
@@ -231,64 +226,56 @@ export function AdminInventory() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-gray-900">
       {/* Header */}
-      <div className="bg-white shadow-sm border-b border-gray-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+      <div className="bg-gray-800 border-b border-gray-700">
+        <div className="max-w-7xl mx-auto px-6 py-6">
           <div className="flex items-center justify-between">
             <div>
-              <h1 className="text-3xl font-bold text-gray-900">Inventory Management</h1>
-              <p className="text-gray-600 mt-1">Monitor stock levels and manage inventory</p>
+              <h1 className="text-3xl font-bold text-white">Inventory Management</h1>
+              <p className="text-gray-400 mt-1">Monitor stock levels and manage inventory</p>
             </div>
-            <div className="flex items-center space-x-3">
-              <button
-                onClick={() => exportProducts(Array.from(selectedProducts))}
-                disabled={selectedProducts.size === 0}
-                className="bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 transition-colors flex items-center space-x-2 disabled:bg-gray-300 disabled:cursor-not-allowed"
-              >
-                <Download className="w-4 h-4" />
-                <span>Export</span>
-              </button>
-            </div>
+            <Button
+              onClick={() => exportProducts(Array.from(selectedProducts))}
+              disabled={selectedProducts.size === 0}
+              className="bg-green-600 text-white hover:bg-green-700 disabled:bg-gray-700 disabled:text-gray-400"
+            >
+              <Download className="w-4 h-4 mr-2" />
+              Export
+            </Button>
           </div>
         </div>
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div className="max-w-7xl mx-auto px-6 py-8">
         {/* Stock Alerts */}
         {stockAlerts.length > 0 && (
-          <div className="bg-red-50 border border-red-200 rounded-lg p-4 mb-6">
+          <div className="bg-red-900/30 border border-red-700 rounded-lg p-4 mb-6">
             <div className="flex items-center justify-between mb-4">
               <div className="flex items-center space-x-2">
-                <AlertTriangle className="w-5 h-5 text-red-600" />
-                <h3 className="text-lg font-semibold text-red-800">
+                <AlertTriangle className="w-5 h-5 text-red-400" />
+                <h3 className="text-lg font-semibold text-red-300">
                   Stock Alerts ({stockAlerts.length})
                 </h3>
               </div>
               <button
                 onClick={() => setStockAlerts([])}
-                className="text-red-600 hover:text-red-700"
+                className="text-red-400 hover:text-red-300"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
               {stockAlerts.slice(0, 6).map((alert) => (
-                <div key={alert.id} className="bg-white p-3 rounded border border-red-200">
+                <div key={alert.id} className="bg-gray-800 p-3 rounded border border-red-700/50">
                   <div className="flex items-center justify-between">
                     <div>
-                      <p className="font-medium text-gray-900 text-sm">{alert.productName}</p>
-                      <p className="text-xs text-gray-600">
+                      <p className="font-medium text-white text-sm">{alert.productName}</p>
+                      <p className="text-xs text-gray-400">
                         Stock: {alert.currentStock} | Reorder: {alert.reorderPoint}
                       </p>
                     </div>
-                    <span className={`px-2 py-1 rounded-full text-xs font-medium ${
-                      alert.status === 'out' ? 'bg-red-100 text-red-800' :
-                      alert.status === 'low' ? 'bg-orange-100 text-orange-800' :
-                      'bg-yellow-100 text-yellow-800'
-                    }`}>
-                      {alert.status.toUpperCase()}
-                    </span>
+                    <StatusBadge status={alert.status === 'out' ? 'out_of_stock' : 'low_stock'} />
                   </div>
                 </div>
               ))}
@@ -297,17 +284,17 @@ export function AdminInventory() {
         )}
 
         {/* Filters and Search */}
-        <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6 mb-6">
+        <div className="bg-gray-800 rounded-lg border border-gray-700 p-6 mb-6">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {/* Search */}
-            <div className="relative">
-              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
+            <div className="relative md:col-span-2">
+              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-500 w-4 h-4" />
               <input
                 type="text"
-                placeholder="Search products..."
+                placeholder="Search products by name, SKU, or category..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                className="pl-10 pr-4 py-2 w-full border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                className="pl-10 pr-4 py-2 w-full bg-gray-700 border border-gray-600 rounded-lg text-white placeholder:text-gray-400 focus:outline-none focus:border-primary transition-colors"
               />
             </div>
 
@@ -315,32 +302,27 @@ export function AdminInventory() {
             <select
               value={stockFilter}
               onChange={(e) => setStockFilter(e.target.value)}
-              className="px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              className="px-3 py-2 bg-gray-700 border border-gray-600 rounded-lg text-white focus:outline-none focus:border-primary"
             >
               <option value="all">All Products</option>
               <option value="in-stock">In Stock</option>
               <option value="low-stock">Low Stock</option>
               <option value="out-of-stock">Out of Stock</option>
             </select>
-
-            {/* Results Count */}
-            <div className="flex items-center justify-end text-sm text-gray-600">
-              {filteredProducts.length} product{filteredProducts.length !== 1 ? 's' : ''} found
-            </div>
           </div>
         </div>
 
         {/* Bulk Actions */}
         {showBulkActions && (
-          <div className="bg-blue-50 border border-blue-200 rounded-lg p-4 mb-6">
+          <div className="bg-blue-900/30 border border-blue-700 rounded-lg p-4 mb-6">
             <div className="flex items-center justify-between">
-              <span className="text-sm font-medium text-blue-800">
+              <span className="text-sm font-medium text-blue-300">
                 {selectedProducts.size} product{selectedProducts.size !== 1 ? 's' : ''} selected
               </span>
               <div className="flex items-center space-x-2">
-                <button className="bg-yellow-600 text-white px-3 py-1 rounded text-sm hover:bg-yellow-700 transition-colors">
+                <Button size="sm" className="bg-yellow-600 text-white hover:bg-yellow-700">
                   Bulk Stock Update
-                </button>
+                </Button>
               </div>
             </div>
           </div>
@@ -348,14 +330,14 @@ export function AdminInventory() {
 
         {/* Error Display */}
         {error && (
-          <div className="bg-red-50 border border-red-200 rounded-lg p-4 mb-6">
+          <div className="bg-red-900/30 border border-red-700 rounded-lg p-4 mb-6">
             <div className="flex">
               <div className="flex-shrink-0">
                 <AlertTriangle className="h-5 w-5 text-red-400" />
               </div>
               <div className="ml-3">
-                <h3 className="text-sm font-medium text-red-800">Error</h3>
-                <div className="mt-2 text-sm text-red-700">
+                <h3 className="text-sm font-medium text-red-300">Error</h3>
+                <div className="mt-2 text-sm text-red-400">
                   <p>{error}</p>
                 </div>
               </div>
@@ -363,16 +345,21 @@ export function AdminInventory() {
           </div>
         )}
 
+        {/* Results Count */}
+        <div className="flex items-center justify-end text-sm text-gray-400 mb-4">
+          {filteredProducts.length} product{filteredProducts.length !== 1 ? 's' : ''} found
+        </div>
+
         {/* Inventory Table */}
-        <div className="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden">
+        <div className="bg-gray-800 rounded-lg border border-gray-700 overflow-hidden">
           <div className="overflow-x-auto">
-            <table className="min-w-full divide-y divide-gray-200">
-              <thead className="bg-gray-50">
+            <table className="min-w-full divide-y divide-gray-700">
+              <thead className="bg-gray-700/50">
                 <tr>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider">
                     <button
                       onClick={handleSelectAll}
-                      className="flex items-center space-x-1 hover:text-gray-700"
+                      className="flex items-center space-x-1 hover:text-white"
                     >
                       {selectedProducts.size === getPaginatedProducts().length && getPaginatedProducts().length > 0 ? (
                         <CheckSquare className="w-4 h-4" />
@@ -381,37 +368,37 @@ export function AdminInventory() {
                       )}
                     </button>
                   </th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider">
                     Product
                   </th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider">
                     Current Stock
                   </th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider">
                     Reorder Point
                   </th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider">
                     Status
                   </th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider">
                     Value
                   </th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider">
                     Actions
                   </th>
                 </tr>
               </thead>
-              <tbody className="bg-white divide-y divide-gray-200">
+              <tbody className="bg-gray-800 divide-y divide-gray-700">
                 {getPaginatedProducts().map((product) => {
                   const stockStatus = getStockStatus(product);
                   const reorderPoint = Math.floor(product.stock * 0.1);
 
                   return (
-                    <tr key={product._id} className="hover:bg-gray-50">
+                    <tr key={product._id} className="hover:bg-gray-700/30 transition-colors">
                       <td className="px-6 py-4 whitespace-nowrap">
                         <button
                           onClick={() => handleSelectProduct(product._id)}
-                          className="text-gray-400 hover:text-gray-600"
+                          className="text-gray-400 hover:text-white"
                         >
                           {selectedProducts.has(product._id) ? (
                             <CheckSquare className="w-4 h-4" />
@@ -426,13 +413,13 @@ export function AdminInventory() {
                             {product.image ? (
                               <img className="h-10 w-10 rounded-lg object-cover" src={product.image} alt={product.name} />
                             ) : (
-                              <div className="h-10 w-10 rounded-lg bg-gray-200 flex items-center justify-center">
+                              <div className="h-10 w-10 rounded-lg bg-gray-700 flex items-center justify-center">
                                 <Package className="w-5 h-5 text-gray-400" />
                               </div>
                             )}
                           </div>
                           <div className="ml-4">
-                            <div className="text-sm font-medium text-gray-900">{product.name}</div>
+                            <div className="text-sm font-medium text-white">{product.name}</div>
                             <div className="text-sm text-gray-500">{product.sku} • {product.category}</div>
                           </div>
                         </div>
@@ -443,35 +430,25 @@ export function AdminInventory() {
                             type="number"
                             value={product.stock}
                             onChange={(e) => handleStockUpdate(product._id, parseInt(e.target.value) || 0)}
-                            className="w-20 px-2 py-1 border border-gray-300 rounded text-sm"
+                            className="w-20 px-2 py-1 bg-gray-700 border border-gray-600 rounded text-sm text-white"
                           />
-                          <span className="text-sm text-gray-500">units</span>
+                          <span className="text-sm text-gray-400">units</span>
                         </div>
                       </td>
-                      <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                      <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-300">
                         {reorderPoint} units
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap">
-                        <span className={`inline-flex px-2 py-1 text-xs font-semibold rounded-full ${
-                          stockStatus.color === 'green' ? 'bg-green-100 text-green-800' :
-                          stockStatus.color === 'yellow' ? 'bg-yellow-100 text-yellow-800' :
-                          stockStatus.color === 'orange' ? 'bg-orange-100 text-orange-800' :
-                          'bg-red-100 text-red-800'
-                        }`}>
-                          {stockStatus.label}
-                        </span>
+                        <StatusBadge status={stockStatus.color === 'green' ? 'in_stock' : stockStatus.color === 'yellow' ? 'low_stock' : 'out_of_stock'} />
                       </td>
-                      <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                      <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-300">
                         {formatCurrency(product.price * product.stock)}
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
                         <div className="flex items-center space-x-2">
                           <button
-                            onClick={() => {
-                              setEditingProduct(product);
-                              setShowEditModal(true);
-                            }}
-                            className="text-blue-600 hover:text-blue-900"
+                            onClick={() => { }}
+                            className="text-primary hover:text-primary/80"
                             title="Edit product"
                           >
                             <Edit3 className="w-4 h-4" />
@@ -487,27 +464,29 @@ export function AdminInventory() {
 
           {/* Pagination */}
           {totalPages > 1 && (
-            <div className="bg-white px-4 py-3 border-t border-gray-200 sm:px-6">
+            <div className="bg-gray-800 px-4 py-3 border-t border-gray-700">
               <div className="flex items-center justify-between">
                 <div className="flex-1 flex justify-between sm:hidden">
-                  <button
+                  <Button
                     onClick={() => setCurrentPage(Math.max(1, currentPage - 1))}
                     disabled={currentPage === 1}
-                    className="relative inline-flex items-center px-4 py-2 border border-gray-300 text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 disabled:bg-gray-100 disabled:cursor-not-allowed"
+                    variant="outline"
+                    className="border-gray-600 text-gray-300 hover:bg-gray-700"
                   >
                     Previous
-                  </button>
-                  <button
+                  </Button>
+                  <Button
                     onClick={() => setCurrentPage(Math.min(totalPages, currentPage + 1))}
                     disabled={currentPage === totalPages}
-                    className="ml-3 relative inline-flex items-center px-4 py-2 border border-gray-300 text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 disabled:bg-gray-100 disabled:cursor-not-allowed"
+                    variant="outline"
+                    className="border-gray-600 text-gray-300 hover:bg-gray-700"
                   >
                     Next
-                  </button>
+                  </Button>
                 </div>
                 <div className="hidden sm:flex-1 sm:flex sm:items-center sm:justify-between">
                   <div>
-                    <p className="text-sm text-gray-700">
+                    <p className="text-sm text-gray-400">
                       Showing{' '}
                       <span className="font-medium">{(currentPage - 1) * productsPerPage + 1}</span>
                       {' '}to{' '}
@@ -519,40 +498,46 @@ export function AdminInventory() {
                       {' '}results
                     </p>
                   </div>
-                  <div>
-                    <nav className="relative z-0 inline-flex rounded-md shadow-sm -space-x-px">
-                      <button
-                        onClick={() => setCurrentPage(Math.max(1, currentPage - 1))}
-                        disabled={currentPage === 1}
-                        className="relative inline-flex items-center px-2 py-2 rounded-l-md border border-gray-300 bg-white text-sm font-medium text-gray-500 hover:bg-gray-50 disabled:bg-gray-100 disabled:cursor-not-allowed"
-                      >
-                        Previous
-                      </button>
-                      {[...Array(Math.min(5, totalPages))].map((_, i) => {
-                        const page = i + Math.max(1, currentPage - 2);
-                        if (page > totalPages) return null;
-                        return (
-                          <button
-                            key={page}
-                            onClick={() => setCurrentPage(page)}
-                            className={`relative inline-flex items-center px-4 py-2 border text-sm font-medium ${
-                              page === currentPage
-                                ? 'z-10 bg-blue-50 border-blue-500 text-blue-600'
-                                : 'bg-white border-gray-300 text-gray-500 hover:bg-gray-50'
-                            }`}
-                          >
-                            {page}
-                          </button>
-                        );
-                      })}
-                      <button
-                        onClick={() => setCurrentPage(Math.min(totalPages, currentPage + 1))}
-                        disabled={currentPage === totalPages}
-                        className="relative inline-flex items-center px-2 py-2 rounded-r-md border border-gray-300 bg-white text-sm font-medium text-gray-500 hover:bg-gray-50 disabled:bg-gray-100 disabled:cursor-not-allowed"
-                      >
-                        Next
-                      </button>
-                    </nav>
+                  <div className="flex items-center gap-2">
+                    <Button
+                      variant="outline"
+                      size="icon"
+                      onClick={() => setCurrentPage(1)}
+                      disabled={currentPage === 1}
+                      className="h-8 w-8 border-gray-600 text-gray-300 hover:bg-gray-700"
+                    >
+                      <ChevronsLeft className="h-4 w-4" />
+                    </Button>
+                    <Button
+                      variant="outline"
+                      size="icon"
+                      onClick={() => setCurrentPage(Math.max(1, currentPage - 1))}
+                      disabled={currentPage === 1}
+                      className="h-8 w-8 border-gray-600 text-gray-300 hover:bg-gray-700"
+                    >
+                      <ChevronLeft className="h-4 w-4" />
+                    </Button>
+                    <span className="text-sm text-gray-400">
+                      Page {currentPage} of {totalPages}
+                    </span>
+                    <Button
+                      variant="outline"
+                      size="icon"
+                      onClick={() => setCurrentPage(Math.min(totalPages, currentPage + 1))}
+                      disabled={currentPage === totalPages}
+                      className="h-8 w-8 border-gray-600 text-gray-300 hover:bg-gray-700"
+                    >
+                      <ChevronRight className="h-4 w-4" />
+                    </Button>
+                    <Button
+                      variant="outline"
+                      size="icon"
+                      onClick={() => setCurrentPage(totalPages)}
+                      disabled={currentPage === totalPages}
+                      className="h-8 w-8 border-gray-600 text-gray-300 hover:bg-gray-700"
+                    >
+                      <ChevronsRight className="h-4 w-4" />
+                    </Button>
                   </div>
                 </div>
               </div>

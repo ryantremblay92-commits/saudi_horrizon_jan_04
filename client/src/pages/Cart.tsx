@@ -47,7 +47,7 @@ export const Cart: React.FC = () => {
   const total = subtotal + tax;
 
   return (
-    <div className="min-h-screen bg-background py-8">
+    <div className="min-h-screen bg-gray-900 text-white py-8">
       <div className="max-w-6xl mx-auto px-4">
         {/* Breadcrumb */}
         <Breadcrumb className="mb-8">
@@ -62,7 +62,7 @@ export const Cart: React.FC = () => {
           </BreadcrumbList>
         </Breadcrumb>
 
-        <h1 className="text-3xl font-bold mb-8">My Basket</h1>
+        <h1 className="text-3xl font-bold mb-8 text-white">My Basket</h1>
 
         {cartItems.length > 0 ? (
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
@@ -79,7 +79,7 @@ export const Cart: React.FC = () => {
                       />
                       <div className="flex-1">
                         <h3 className="font-semibold text-lg">{item.name}</h3>
-                        <p className="text-sm text-muted-foreground mb-2">{item.sku}</p>
+                        <p className="text-sm text-gray-300 mb-2">{item.sku}</p>
                         <p className="text-lg font-bold text-primary">
                           ${item.price.toLocaleString()}
                         </p>

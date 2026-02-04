@@ -27,31 +27,30 @@ export function Header() {
   const navItems = [
     { label: t('nav.home'), path: "/" },
     { label: t('nav.spare_parts'), path: "/products" },
-    { label: t('nav.machinery'), path: "/machinery" },
-    { label: t('nav.news'), path: "/news" },
-    { label: t('nav.about'), path: "/about" },
+    { label: t('nav.brands'), path: "/about" },
+    { label: t('nav.services'), path: "/about" },
     { label: t('nav.contact'), path: "/contact" },
   ]
 
   return (
-    <header className="fixed top-0 z-50 w-full border-b bg-background/80 backdrop-blur-sm">
+    <header className="fixed top-0 z-50 w-full bg-white border-b border-gray-200">
       <div className="flex h-16 items-center justify-between px-6">
         <div
-          className="text-xl font-bold cursor-pointer hover:text-blue-600 transition-colors"
+          className="text-xl font-bold cursor-pointer text-gray-900 hover:text-primary transition-colors"
           onClick={() => navigate("/")}
         >
-          {t('common.brand')}
+          Saudi Horizon
         </div>
 
         {/* Desktop Navigation */}
         <nav className="hidden md:flex items-center gap-1">
-          {navItems.map((item) => (
+          {navItems.map((item, index) => (
             <Button
-              key={item.path}
+              key={index}
               variant="ghost"
               size="sm"
               onClick={() => navigate(item.path)}
-              className="text-sm"
+              className="text-sm text-gray-700 hover:text-primary"
             >
               {item.label}
             </Button>
@@ -60,12 +59,20 @@ export function Header() {
 
         <div className="flex items-center gap-4">
           <Button
+            size="sm"
+            onClick={() => navigate("/contact")}
+            className="bg-primary hover:bg-primary/90 text-white font-bold"
+          >
+            Request a Quote
+          </Button>
+          <Button
             variant="ghost"
             size="icon"
             onClick={() => navigate("/cart")}
             className="relative"
+            aria-label="Shopping cart"
           >
-            <ShoppingCart className="h-5 w-5" />
+            <ShoppingCart className="h-5 w-5 text-gray-700" />
             {cartCount > 0 && (
               <span className="absolute top-0 right-0 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">
                 {cartCount}
@@ -75,12 +82,12 @@ export function Header() {
           <LanguageSwitcher />
           <ThemeToggle />
           {isAuthenticated ? (
-            <Button variant="ghost" size="icon" onClick={handleLogout}>
-              <LogOut className="h-5 w-5" />
+            <Button variant="ghost" size="icon" onClick={handleLogout} aria-label="Logout">
+              <LogOut className="h-5 w-5 text-gray-700" />
             </Button>
           ) : (
-            <Button variant="ghost" size="icon" onClick={() => navigate("/login")}>
-              <LogIn className="h-5 w-5" />
+            <Button variant="ghost" size="icon" onClick={() => navigate("/login")} aria-label="Login">
+              <LogIn className="h-5 w-5 text-gray-700" />
             </Button>
           )}
 
@@ -88,21 +95,28 @@ export function Header() {
           <Sheet>
             <SheetTrigger asChild className="md:hidden">
               <Button variant="ghost" size="icon">
-                <Menu className="h-5 w-5" />
+                <Menu className="h-5 w-5 text-gray-700" />
               </Button>
             </SheetTrigger>
             <SheetContent side="right" className="w-64">
               <nav className="flex flex-col gap-2 mt-8">
-                {navItems.map((item) => (
+                {navItems.map((item, index) => (
                   <Button
-                    key={item.path}
+                    key={index}
                     variant="ghost"
-                    className="justify-start"
+                    className="justify-start text-gray-700 hover:text-primary"
                     onClick={() => navigate(item.path)}
                   >
                     {item.label}
                   </Button>
                 ))}
+                <Button
+                  variant="ghost"
+                  className="justify-start bg-primary text-white hover:bg-primary/90"
+                  onClick={() => navigate("/contact")}
+                >
+                  Request a Quote
+                </Button>
               </nav>
             </SheetContent>
           </Sheet>

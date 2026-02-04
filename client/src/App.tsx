@@ -29,7 +29,9 @@ import { AdminProducts } from "./pages/AdminProducts"
 import { AdminOrders } from "./pages/AdminOrders"
 import { AdminInventory } from "./pages/AdminInventory"
 import { AdminAnalytics } from "./pages/AdminAnalytics"
+import { AdminCookieConsent } from "./pages/AdminCookieConsent"
 import { AdminProtectedRoute } from "./components/AdminProtectedRoute"
+import { PageTransition } from "./components/PageTransition"
 
 import { useTranslation } from "react-i18next";
 import { useEffect } from "react";
@@ -48,31 +50,32 @@ function App() {
         <ThemeProvider defaultTheme="light" storageKey="ui-theme">
           <Router>
             <Routes>
-              <Route path="/login" element={<Login />} />
-              <Route path="/register" element={<Register />} />
-              <Route path="/" element={<Layout><Home /></Layout>} />
-              <Route path="/products" element={<Layout><Products /></Layout>} />
-              <Route path="/products/:id" element={<Layout><ProductDetail /></Layout>} />
-              <Route path="/machinery" element={<Layout><MachineryPage /></Layout>} />
-              <Route path="/machinery/:id" element={<Layout><MachineryDetail /></Layout>} />
-              <Route path="/cart" element={<Layout><Cart /></Layout>} />
-              <Route path="/checkout" element={<ProtectedRoute> <Layout><Checkout /></Layout> </ProtectedRoute>} />
-              <Route path="/news" element={<Layout><News /></Layout>} />
-              <Route path="/news/:id" element={<Layout><NewsDetail /></Layout>} />
-              <Route path="/privacy" element={<Privacy />} />
-              <Route path="/terms" element={<Terms />} />
-              <Route path="/contact" element={<Layout><Contact /></Layout>} />
-              <Route path="/about" element={<Layout><About /></Layout>} />
+              <Route path="/login" element={<PageTransition><Login /></PageTransition>} />
+              <Route path="/register" element={<PageTransition><Register /></PageTransition>} />
+              <Route path="/" element={<PageTransition><Layout><Home /></Layout></PageTransition>} />
+              <Route path="/products" element={<PageTransition><Layout><Products /></Layout></PageTransition>} />
+              <Route path="/products/:id" element={<PageTransition><Layout><ProductDetail /></Layout></PageTransition>} />
+              <Route path="/machinery" element={<PageTransition><Layout><MachineryPage /></Layout></PageTransition>} />
+              <Route path="/machinery/:id" element={<PageTransition><Layout><MachineryDetail /></Layout></PageTransition>} />
+              <Route path="/cart" element={<PageTransition><Layout><Cart /></Layout></PageTransition>} />
+              <Route path="/checkout" element={<ProtectedRoute> <PageTransition><Layout><Checkout /></Layout></PageTransition> </ProtectedRoute>} />
+              <Route path="/news" element={<PageTransition><Layout><News /></Layout></PageTransition>} />
+              <Route path="/news/:id" element={<PageTransition><Layout><NewsDetail /></Layout></PageTransition>} />
+              <Route path="/privacy" element={<PageTransition><Privacy /></PageTransition>} />
+              <Route path="/terms" element={<PageTransition><Terms /></PageTransition>} />
+              <Route path="/contact" element={<PageTransition><Layout><Contact /></Layout></PageTransition>} />
+              <Route path="/about" element={<PageTransition><Layout><About /></Layout></PageTransition>} />
 
               {/* Admin Routes */}
-              <Route path="/admin" element={<AdminProtectedRoute> <AdminLayout><AdminDashboard /></AdminLayout> </AdminProtectedRoute>} />
-              <Route path="/admin/analytics" element={<AdminProtectedRoute> <AdminLayout><AdminAnalytics /></AdminLayout> </AdminProtectedRoute>} />
-              <Route path="/admin/users" element={<AdminProtectedRoute> <AdminLayout><AdminUsers /></AdminLayout> </AdminProtectedRoute>} />
-              <Route path="/admin/products" element={<AdminProtectedRoute> <AdminLayout><AdminProducts /></AdminLayout> </AdminProtectedRoute>} />
-              <Route path="/admin/orders" element={<AdminProtectedRoute> <AdminLayout><AdminOrders /></AdminLayout> </AdminProtectedRoute>} />
-              <Route path="/admin/inventory" element={<AdminProtectedRoute> <AdminLayout><AdminInventory /></AdminLayout> </AdminProtectedRoute>} />
+              <Route path="/admin" element={<AdminProtectedRoute> <PageTransition><AdminLayout><AdminDashboard /></AdminLayout></PageTransition> </AdminProtectedRoute>} />
+              <Route path="/admin/analytics" element={<AdminProtectedRoute> <PageTransition><AdminLayout><AdminAnalytics /></AdminLayout></PageTransition> </AdminProtectedRoute>} />
+              <Route path="/admin/cookie-consent" element={<AdminProtectedRoute> <PageTransition><AdminLayout><AdminCookieConsent /></AdminLayout></PageTransition> </AdminProtectedRoute>} />
+              <Route path="/admin/users" element={<AdminProtectedRoute> <PageTransition><AdminLayout><AdminUsers /></AdminLayout></PageTransition> </AdminProtectedRoute>} />
+              <Route path="/admin/products" element={<AdminProtectedRoute> <PageTransition><AdminLayout><AdminProducts /></AdminLayout></PageTransition> </AdminProtectedRoute>} />
+              <Route path="/admin/orders" element={<AdminProtectedRoute> <PageTransition><AdminLayout><AdminOrders /></AdminLayout></PageTransition> </AdminProtectedRoute>} />
+              <Route path="/admin/inventory" element={<AdminProtectedRoute> <PageTransition><AdminLayout><AdminInventory /></AdminLayout></PageTransition> </AdminProtectedRoute>} />
 
-              <Route path="*" element={<BlankPage />} />
+              <Route path="*" element={<PageTransition><BlankPage /></PageTransition>} />
             </Routes>
           </Router>
           <Toaster />

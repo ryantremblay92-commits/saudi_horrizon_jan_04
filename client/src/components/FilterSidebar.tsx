@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from './ui/card';
 import { Button } from './ui/button';
 import { Checkbox } from './ui/checkbox';
@@ -11,29 +11,66 @@ import {
   CollapsibleContent,
   CollapsibleTrigger,
 } from './ui/collapsible';
+import { getProducts, Product } from '@/api/products';
 
 interface FilterSidebarProps {
   onFilterChange: (filters: FilterState) => void;
-  brands?: string[];
-  categories?: string[];
 }
 
 export interface FilterState {
   brands: string[];
+  categories: string[];
   priceRange: [number, number];
   search: string;
 }
 
 export const FilterSidebar: React.FC<FilterSidebarProps> = ({
   onFilterChange,
-  brands = ['CAT', 'Komatsu', 'Volvo', 'Hitachi', 'JCB'],
-  categories = ['Engine', 'Hydraulic', 'Electrical', 'Undercarriage', 'Transmission'],
 }) => {
+  const [availableBrands, setAvailableBrands] = useState<string[]>([]);
+  const [availableCategories, setAvailableCategories] = useState<string[]>([]);
+  const [productCounts, setProductCounts] = useState<{ brands: Record<string, number>, categories: Record<string, number> }>({ brands: {}, categories: {} });
+
   const [filters, setFilters] = useState<FilterState>({
     brands: [],
-    priceRange: [0, 10000],
+    categories: [],
+    priceRange: [0, 5000],
     search: '',
   });
+
+  useEffect(() => {
+    const loadFilterOptions = async () => {
+      try {
+        const res = await getProducts({ limit: 1000 });
+        const products = res.products;
+
+        // Get unique brands with counts
+        const brandCounts: Record<string, number> = {};
+        const categoryCounts: Record<string, number> = {};
+        const brands = new Set<string>();
+        const categories = new Set<string>();
+
+        products.forEach(p => {
+          if (p.brand) {
+            brands.add(p.brand);
+            brandCounts[p.brand] = (brandCounts[p.brand] || 0) + 1;
+          }
+          if (p.category) {
+            categories.add(p.category);
+            categoryCounts[p.category] = (categoryCounts[p.category] || 0) + 1;
+          }
+        });
+
+        setAvailableBrands([...brands].sort());
+        setAvailableCategories([...categories].sort());
+        setProductCounts({ brands: brandCounts, categories: categoryCounts });
+      } catch (error) {
+        console.error('Error loading filter options:', error);
+      }
+    };
+
+    loadFilterOptions();
+  }, []);
 
   const handleBrandChange = (brand: string, checked: boolean) => {
     const newBrands = checked
@@ -41,6 +78,16 @@ export const FilterSidebar: React.FC<FilterSidebarProps> = ({
       : filters.brands.filter((b) => b !== brand);
 
     const newFilters = { ...filters, brands: newBrands };
+    setFilters(newFilters);
+    onFilterChange(newFilters);
+  };
+
+  const handleCategoryChange = (category: string, checked: boolean) => {
+    const newCategories = checked
+      ? [...filters.categories, category]
+      : filters.categories.filter((c) => c !== category);
+
+    const newFilters = { ...filters, categories: newCategories };
     setFilters(newFilters);
     onFilterChange(newFilters);
   };
@@ -58,7 +105,7 @@ export const FilterSidebar: React.FC<FilterSidebarProps> = ({
   };
 
   const handleClearFilters = () => {
-    const newFilters = { brands: [], priceRange: [0, 10000], search: '' };
+    const newFilters: FilterState = { brands: [], categories: [], priceRange: [0, 5000], search: '' };
     setFilters(newFilters);
     onFilterChange(newFilters);
   };
@@ -75,7 +122,7 @@ export const FilterSidebar: React.FC<FilterSidebarProps> = ({
             <Label htmlFor="search">Search</Label>
             <Input
               id="search"
-              placeholder="Search products..."
+              placeholder="Search by name, SKU..."
               value={filters.search}
               onChange={(e) => handleSearchChange(e.target.value)}
               className="text-sm"
@@ -93,8 +140,8 @@ export const FilterSidebar: React.FC<FilterSidebarProps> = ({
                 value={[filters.priceRange[0], filters.priceRange[1]]}
                 onValueChange={handlePriceChange}
                 min={0}
-                max={10000}
-                step={100}
+                max={5000}
+                step={50}
                 className="w-full"
               />
               <div className="flex justify-between text-sm">
@@ -104,47 +151,76 @@ export const FilterSidebar: React.FC<FilterSidebarProps> = ({
             </CollapsibleContent>
           </Collapsible>
 
-          {/* Brands */}
-          <Collapsible defaultOpen>
-            <CollapsibleTrigger className="flex items-center justify-between w-full font-semibold">
-              Brands
-              <ChevronDown className="w-4 h-4" />
-            </CollapsibleTrigger>
-            <CollapsibleContent className="pt-4 space-y-3">
-              {brands.map((brand) => (
-                <div key={brand} className="flex items-center space-x-2">
-                  <Checkbox
-                    id={brand}
-                    checked={filters.brands.includes(brand)}
-                    onCheckedChange={(checked) =>
-                      handleBrandChange(brand, checked as boolean)
-                    }
-                  />
-                  <Label htmlFor={brand} className="text-sm cursor-pointer">
-                    {brand}
-                  </Label>
-                </div>
-              ))}
-            </CollapsibleContent>
-          </Collapsible>
-
           {/* Categories */}
           <Collapsible defaultOpen>
             <CollapsibleTrigger className="flex items-center justify-between w-full font-semibold">
-              Categories
+              Categories ({availableCategories.length})
               <ChevronDown className="w-4 h-4" />
             </CollapsibleTrigger>
-            <CollapsibleContent className="pt-4 space-y-3">
-              {categories.map((category) => (
-                <div key={category} className="flex items-center space-x-2">
-                  <Checkbox id={category} />
-                  <Label htmlFor={category} className="text-sm cursor-pointer">
-                    {category}
-                  </Label>
-                </div>
-              ))}
+            <CollapsibleContent className="pt-4 space-y-2 max-h-48 overflow-y-auto">
+              {availableCategories.length > 0 ? (
+                availableCategories.map((category) => (
+                  <div key={category} className="flex items-center space-x-2">
+                    <Checkbox
+                      id={`category-${category}`}
+                      checked={filters.categories.includes(category)}
+                      onCheckedChange={(checked) =>
+                        handleCategoryChange(category, checked as boolean)
+                      }
+                    />
+                    <Label htmlFor={`category-${category}`} className="text-sm cursor-pointer flex-1">
+                      {category}
+                    </Label>
+                    <span className="text-xs text-muted-foreground">
+                      ({productCounts.categories[category] || 0})
+                    </span>
+                  </div>
+                ))
+              ) : (
+                <p className="text-sm text-muted-foreground">Loading categories...</p>
+              )}
             </CollapsibleContent>
           </Collapsible>
+
+          {/* Brands */}
+          <Collapsible defaultOpen>
+            <CollapsibleTrigger className="flex items-center justify-between w-full font-semibold">
+              Brands ({availableBrands.length})
+              <ChevronDown className="w-4 h-4" />
+            </CollapsibleTrigger>
+            <CollapsibleContent className="pt-4 space-y-2 max-h-48 overflow-y-auto">
+              {availableBrands.length > 0 ? (
+                availableBrands.map((brand) => (
+                  <div key={brand} className="flex items-center space-x-2">
+                    <Checkbox
+                      id={`brand-${brand}`}
+                      checked={filters.brands.includes(brand)}
+                      onCheckedChange={(checked) =>
+                        handleBrandChange(brand, checked as boolean)
+                      }
+                    />
+                    <Label htmlFor={`brand-${brand}`} className="text-sm cursor-pointer flex-1">
+                      {brand}
+                    </Label>
+                    <span className="text-xs text-muted-foreground">
+                      ({productCounts.brands[brand] || 0})
+                    </span>
+                  </div>
+                ))
+              ) : (
+                <p className="text-sm text-muted-foreground">Loading brands...</p>
+              )}
+            </CollapsibleContent>
+          </Collapsible>
+
+          {/* Active Filters Summary */}
+          {(filters.brands.length > 0 || filters.categories.length > 0) && (
+            <div className="pt-2">
+              <p className="text-sm text-muted-foreground">
+                {filters.brands.length + filters.categories.length} filter(s) active
+              </p>
+            </div>
+          )}
 
           {/* Clear Filters */}
           <Button

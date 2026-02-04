@@ -89,7 +89,7 @@ export const MachineryPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-background py-8">
+    <div className="min-h-screen bg-gray-900 text-white py-8">
       <div className="max-w-7xl mx-auto px-4">
         {/* Breadcrumb */}
         <Breadcrumb className="mb-8">
@@ -118,8 +118,8 @@ export const MachineryPage: React.FC = () => {
           <div className="lg:col-span-3">
             {/* Header */}
             <div className="mb-8 space-y-4">
-              <h1 className="text-3xl font-bold">Construction Machinery</h1>
-              <p className="text-muted-foreground">
+              <h1 className="text-3xl font-bold text-white">Construction Machinery</h1>
+              <p className="text-gray-300">
                 Showing {filteredMachinery.length} of {machinery.length} items
               </p>
 
@@ -165,7 +165,7 @@ export const MachineryPage: React.FC = () => {
               </div>
             ) : (
               <div className="text-center py-12">
-                <p className="text-lg text-muted-foreground">No machinery found matching your filters</p>
+                <p className="text-lg text-gray-300">No machinery found matching your filters</p>
                 <Button
                   variant="outline"
                   className="mt-4"

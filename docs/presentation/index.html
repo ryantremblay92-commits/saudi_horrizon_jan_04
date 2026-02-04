@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saudi Horizon - Website Features Presentation</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/reveal.js@4.5.0/dist/reveal.js"></script>
+    <link rel="stylesheet" href="https://unpkg.com/reveal.js@4.5.0/dist/reveal.css">
+    <link rel="stylesheet" href="https://unpkg.com/reveal.js@4.5.0/dist/theme/black.css">
+    <style>
+        :root {
+            --primary-yellow: #FFD700;
+            --dark-bg: #1a1a1a;
+            --card-bg: #2a2a2a;
+        }
+
+        .reveal {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .reveal h1,
+        .reveal h2,
+        .reveal h3 {
+            color: var(--primary-yellow);
+            text-transform: none;
+        }
+
+        .reveal p,
+        .reveal li {
+            color: #ffffff;
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .slide-bg {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+        }
+
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+
+        .card-hover:hover {
+            transform: scale(1.05);
+            box-shadow: 0 20px 40px rgba(255, 215, 0, 0.2);
+        }
+
+        .particle {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: var(--primary-yellow);
+            border-radius: 50%;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0);
+                opacity: 0.5;
+            }
+
+            50% {
+                transform: translateY(-20px);
+                opacity: 1;
+            }
+        }
+
+        .counter-animation {
+            font-size: 3rem;
+            font-weight: bold;
+            color: var(--primary-yellow);
+        }
+
+        .stat-card {
+            background: rgba(42, 42, 42, 0.8);
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary-yellow), #FFA500);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .brand-logo {
+            filter: grayscale(100%);
+            transition: all 0.3s ease;
+        }
+
+        .brand-logo:hover {
+            filter: grayscale(0%);
+            transform: scale(1.1);
+        }
+
+        .marquee-container {
+            overflow: hidden;
+            white-space: nowrap;
+        }
+
+        .marquee-content {
+            display: inline-block;
+            animation: marquee 20s linear infinite;
+        }
+
+        @keyframes marquee {
+            0% {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-yellow), #FFA500);
+            color: #1a1a1a;
+            padding: 12px 32px;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(255, 215, 0, 0.3);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary-yellow);
+            color: var(--primary-yellow);
+            padding: 12px 32px;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .btn-outline:hover {
+            background: var(--primary-yellow);
+            color: #1a1a1a;
+        }
+
+        .gif-container {
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .progress-bar {
+            height: 4px;
+            background: var(--primary-yellow);
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+            transition: width 0.3s ease;
+        }
+
+        .slide-number {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            color: var(--primary-yellow);
+            font-size: 1rem;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="progress-bar" id="progressBar"></div>
+    <div class="slide-number" id="slideNumber">1 / 12</div>
+
+    <div class="reveal">
+        <div class="slides">
+            <!-- Slide 1: Title -->
+            <section class="slide-bg"
+                style="height: 100vh; display: flex; align-items: center; justify-content: center;">
+                <div style="position: absolute; width: 100%; height: 100%; overflow: hidden; z-index: 0;">
+                    <!-- Particles will be added via JS -->
+                </div>
+                <div style="position: relative; z-index: 1; text-align: center;">
+                    <div style="margin-bottom: 2rem;">
+                        <svg width="80" height="80" viewBox="0 0 80 80" fill="none">
+                            <circle cx="40" cy="40" r="35" stroke="#FFD700" stroke-width="3" />
+                            <path d="M25 40L35 50L55 30" stroke="#FFD700" stroke-width="4" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                        </svg>
+                    </div>
+                    <h1 style="font-size: 3.5rem; margin-bottom: 1rem;">Saudi Horizon</h1>
+                    <p style="font-size: 1.5rem; color: #ffffff; margin-bottom: 2rem;">Heavy Equipment Spare Parts</p>
+                    <p style="font-size: 1.2rem; color: #cccccc;">Your Trusted Partner for Quality Parts & Machinery</p>
+                    <div style="margin-top: 3rem;">
+                        <button class="btn-primary" style="margin-right: 1rem;">Explore Features</button>
+                        <button class="btn-outline">Watch Demo</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 2: Key Statistics -->
+            <section class="slide-bg"
+                style="height: 100vh; display: flex; align-items: center; justify-content: center;">
+                <div style="position: relative; z-index: 1; text-align: center; max-width: 1200px;">
+                    <h2 style="font-size: 2.5rem; margin-bottom: 3rem;">Trusted by Thousands</h2>
+                    <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem;">
+                        <div class="stat-card" style="padding: 2rem; border-radius: 16px;">
+                            <div class="counter-animation" data-target="15">0</div>
+                            <p style="font-size: 1.2rem; margin-top: 0.5rem;">Years Experience</p>
+                        </div>
+                        <div class="stat-card" style="padding: 2rem; border-radius: 16px;">
+                            <div class="counter-animation" data-target="1000">0</div>
+                            <p style="font-size: 1.2rem; margin-top: 0.5rem;">Happy Customers</p>
+                        </div>
+                        <div class="stat-card" style="padding: 2rem; border-radius: 16px;">
+                            <div class="counter-animation" data-target="720">0</div>
+                            <p style="font-size: 1.2rem; margin-top: 0.5rem;">Quality Parts</p>
+                        </div>
+                        <div class="stat-card" style="padding: 2rem; border-radius: 16px;">
+                            <div class="counter-animation" data-target="5">0</div>
+                            <p style="font-size: 1.2rem; margin-top: 0.5rem;">Global Brands</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 3: Hero Section Features -->
+            <section class="slide-bg"
+                style="height: 100vh; display: flex; align-items: center; justify-content: center;">
+                <div
+                    style="position: relative; z-index: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; max-width: 1200px; align-items: center;">
+                    <div>
+                        <h2 style="font-size: 2.5rem; margin-bottom: 1rem;">Dynamic Hero Section</h2>
+                        <p style="font-size: 1.1rem; color: #cccccc; margin-bottom: 2rem;">Captivating first impression
+                            with animated visuals</p>
+                        <ul style="list-style: none; padding: 0;">
+                            <li style="margin-bottom: 1rem; display: flex; align-items: center;">
+                                <span style="color: #FFD700; margin-right: 1rem;">✓</span>
+                                Animated particle effects (yellow floating particles)
+                            </li>
+                            <li style="margin-bottom: 1rem; display: flex; align-items: center;">
+                                <span style="color: #FFD700; margin-right: 1rem;">✓</span>
+                                3D rotating geometric shapes
+                            </li>
+                            <li style="margin-bottom: 1rem; display: flex; align-items: center;">
+                                <span style="color: #FFD700; margin-right: 1rem;">✓</span>
+                                Parallax scrolling background
+                            </li>
+                            <li style="margin-bottom: 1rem; display: flex; align-items: center;">
+                                <span style="color: #FFD700; margin-right: 1rem;">✓</span>
+                                Smooth fade-in animations
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="gif-container">
+                        <!-- Placeholder for Hero GIF -->
+                        <div
+                            style="background: linear-gradient(135deg, #2a2a2a, #3a3a3a); padding: 3rem; text-align: center; border-radius: 12px;">
+                            <div style="position: relative; height: 250px;">
+                                <!-- Animated particles simulation -->
+                                <div class="particle" style="top: 20%; left: 20%; animation-delay: 0s;"></div>
+                                <div class="particle" style="top: 40%; left: 70%; animation-delay: 0.5s;"></div>
+                                <div class="particle" style="top: 60%; left: 30%; animation-delay: 1s;"></div>
+                                <div class="particle" style="top: 80%; left: 80%; animation-delay: 1.5s;"></div>
+                                <div class="particle" style="top: 30%; left: 50%; animation-delay: 2s;"></div>
+                                <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);">
+                                    <div
+                                        style="width: 80px; height: 80px; border: 3px solid #FFD700; border-radius: 50%; animation: pulse 2s ease-in-out infinite;">
+                                    </div>
+                                </div>
+                            </div>
+                            <p style="color: #ffffff; font-size: 1rem; margin-top: 1rem;">[Hero Animation GIF]</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 4: Product Catalog -->
+            <section class="slide-bg"
+                style="height: 100vh; display: flex; align-items: center; justify-content: center;">
+                <div
+                    style="position: relative; z-index: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; max-width: 1200px; align-items: center;">
+                    <div class="gif-container">
+                        <!-- Placeholder for Product Catalog GIF -->
+                        <div
+                            style="background: linear-gradient(135deg, #2a2a2a, #3a3a3a); padding: 3rem; text-align: center; border-radius: 12px;">
+                            <div style="display: flex; gap: 1rem; justify-content: center; margin-bottom: 1rem;">
+                                <div style="width: 60px; height: 60px; background: #404040; border-radius: 8px;"></div>
+                                <div style="width: 60px; height: 60px; background: #404040; border-radius: 8px;"></div>
+                                <div style="width: 60px; height: 60px; background: #404040; border-radius: 8px;"></div>
+                            </div>
+                            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem;">
+                                <div style="background: #333; height: 80px; border-radius: 8px;"></div>
+                                <div style="background: #333; height: 80px; border-radius: 8px;"></div>
+                                <div style="background: #333; height: 80px; border-radius: 8px;"></div>
+                            </div>
+                            <p style="color: #ffffff; font-size: 1rem; margin-top: 1rem;">[Product Catalog GIF]</p>
+                        </div>
+                    </div>
+                    <div>
+                        <h2 style="font-size: 2.5rem; margin-bottom: 1rem;">Advanced Product Catalog</h2>
+                        <p style="font-size: 1.1rem; color: #cccccc; margin-bottom: 2rem;">Comprehensive parts
+                            management system</p>
+                        <ul style="list-style: none; padding: 0;">
+                            <li style="margin-bottom: 1rem; display: flex; align-items: center;">
+                                <span style="color: #FFD700; margin-right: 1rem;">✓</span>
+                                Category-based navigation
+                            </li>
+                            <li style="margin-bottom: 1rem; display: flex; align-items: center;">
+                                <span style="color: #FFD700; margin-right: 1rem;">✓</span>
+                                Advanced filtering system
+                            </li>
+                            <li style="margin-bottom: 1rem; display: flex; align-items: center;">
+                                <span style="color: #FFD700; margin-right: 1rem;">✓</span>
+                                Product cards with hover effects
+                            </li>
+                            <li style="margin-bottom: 1rem; display: flex; align-items: center;">
+                                <span style="color: #FFD700; margin-right: 1rem;">✓</span>
+                                Quick inquiry functionality
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 5: 3D Model Viewer -->
+            <section class="slide-bg"
+                style="height: 100vh; display: flex; align-items: center; justify-content: center;">
+                <div
+                    style="position: relative; z-index: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; max-width: 1200px; align-items: center;">
+                    <div>
+                        <h2 style="font-size: 2.5rem; margin-bottom: 1rem;">3D Equipment Viewer</h2>
+                        <p style="font-size: 1.1rem; color: #cccccc; margin-bottom: 2rem;">Interactive 3D visualization
+                            for heavy equipment</p>
+                        <ul style="list-style: none; padding: 0;">
+                            <li style="margin-bottom: 1rem; display: flex; align-items: center;">
+                                <span style="color: #FFD700; margin-right: 1rem;">✓</span>
+                                WebGL-based 3D rendering
+                            </li>
+                            <li style="margin-bottom: 1rem; display: flex; align-items: center;">
+                                <span style="color: #FFD700; margin-right: 1rem;">✓</span>
+                                Interactive rotation & zoom
+                            </li>
+                            <li style="margin-bottom: 1rem; display: flex; align-items: center;">
+                                <span style="color: #FFD700; margin-right: 1rem;">✓</span>
+                                Multiple model support
+                            </li>
+                            <li style="margin-bottom: 1rem; display: flex; align-items: center;">
+                                <span style="color: #FFD700; margin-right: 1rem;">✓</span>
+                                Detailed specifications
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="gif-container">
+                        <!-- Placeholder for 3D Viewer GIF -->
+                        <div
+                            style="background: linear-gradient(135deg, #2a2a2a, #3a3a3a); padding: 3rem; text-align: center; border-radius: 12px;">
+                            <div style="position: relative; height: 250px;">
+                                <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);">
+                                    <svg width="150" height="150" viewBox="0 0 150 150">
+                                        <rect x="30" y="50" width="90" height="60" fill="none" stroke="#FFD700"
+                                            stroke-width="2" rx="5">
+                                            <animateTransform attributeName="transform" type="rotate" from="0 75 80"
+                                                to="360 75 80" dur="10s" repeatCount="indefinite" />
+                                        </rect>
+                                        <rect x="45" y="110" width="60" height="10" fill="#FFD700" rx="2">
+                                            <animateTransform attributeName="transform" type="translate"
+                                                values="0,0; 5,0; 0,0" dur="2s" repeatCount="indefinite" />
+                                        </rect>
+                                    </svg>
+                                </div>
+                            </div>
+                            <p style="color: #ffffff; font-size: 1rem; margin-top: 1rem;">[3D Model Rotation GIF]</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 6: Admin Dashboard -->
+            <section class="slide-bg"
+                style="height: 100vh; display: flex; align-items: center; justify-content: center;">
+                <div
+                    style="position: relative; z-index: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; max-width: 1200px; align-items: center;">
+                    <div class="gif-container">
+                        <!-- Placeholder for Admin Dashboard GIF -->
+                        <div
+                            style="background: linear-gradient(135deg, #1a1a1a, #2a2a2a); padding: 2rem; border-radius: 12px;">
+                            <div
+                                style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-bottom: 1rem;">
+                                <div
+                                    style="background: linear-gradient(135deg, #FFD700, #FFA500); padding: 1rem; border-radius: 8px; text-align: center;">
+                                    <div style="font-size: 1.5rem; font-weight: bold; color: #1a1a1a;">128</div>
+                                    <div style="font-size: 0.8rem; color: #1a1a1a;">Orders</div>
+                                </div>
+                                <div style="background: #333; padding: 1rem; border-radius: 8px; text-align: center;">
+                                    <div style="font-size: 1.5rem; font-weight: bold; color: #ffffff;">$45K</div>
+                                    <div style="font-size: 0.8rem; color: #cccccc;">Revenue</div>
+                                </div>
+                                <div style="background: #333; padding: 1rem; border-radius: 8px; text-align: center;">
+                                    <div style="font-size: 1.5rem; font-weight: bold; color: #ffffff;">1.2K</div>
+                                    <div style="font-size: 0.8rem; color: #cccccc;">Products</div>
+                                </div>
+                            </div>
+                            <div
+                                style="background: #222; height: 120px; border-radius: 8px; display: flex; align-items: flex-end; justify-content: space-around; padding: 1rem;">
+                                <div style="width: 20px; height: 40%; background: #FFD700; border-radius: 4px;"></div>
+                                <div style="width: 20px; height: 60%; background: #FFD700; border-radius: 4px;"></div>
+                                <div style="width: 20px; height: 50%; background: #FFD700; border-radius: 4px;"></div>
+                                <div style="width: 20px; height: 80%; background: #FFD700; border-radius: 4px;"></div>
+                                <div style="width: 20px; height: 70%; background: #FFD700; border-radius: 4px;"></div>
+                                <div style="width: 20px; height: 90%; background: #FFD700; border-radius: 4px;"></div>
+                                <div style="width: 20px; height: 65%; background: #FFD700; border-radius: 4px;"></div>
+                            </div>
+                            <p style="color: #ffffff; font-size: 1rem; margin-top: 1rem; text-align: center;">[Admin
+                                Dashboard GIF]</p>
+                        </div>
+                    </div>
+                    <div>
+                        <h2 style="font-size: 2.5rem; margin-bottom: 1rem;">Powerful Admin Dashboard</h2>
+                        <p style="font-size: 1.1rem; color: #cccccc; margin-bottom: 2rem;">Complete business management
+                            system</p>
+                        <ul style="list-style: none; padding: 0;">
+                            <li style="margin-bottom: 1rem; display: flex; align-items: center;">
+                                <span style="color: #FFD700; margin-right: 1rem;">✓</span>
+                                Real-time analytics & statistics
+                            </li>
+                            <li style="margin-bottom: 1rem; display: flex; align-items: center;">
+                                <span style="color: #FFD700; margin-right: 1rem;">✓</span>
+                                Inventory management
+                            </li>
+                            <li style="margin-bottom: 1rem; display: flex; align-items: center;">
+                                <span style="color: #FFD700; margin-right: 1rem;">✓</span>
+                                Order processing & tracking
+                            </li>
+                            <li style="margin-bottom: 1rem; display: flex; align-items: center;">
+                                <span style="color: #FFD700; margin-right: 1rem;">✓</span>
+                                User permissions & roles
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 7: Brand Partners -->
+            <section class="slide-bg"
+                style="height: 100vh; display: flex; align-items: center; justify-content: center;">
+                <div style="position: relative; z-index: 1; text-align: center; max-width: 1200px;">
+                    <h2 style="font-size: 2.5rem; margin-bottom: 1rem;">Our Brand Partners</h2>
+                    <p style="font-size: 1.1rem; color: #cccccc; margin-bottom: 3rem;">World-class brands we proudly
+                        represent</p>
+                    <div class="marquee-container" style="padding: 2rem 0;">
+                        <div class="marquee-content">
+                            <!-- Brand logos - duplicated for infinite scroll -->
+                            <div style="display: inline-flex; gap: 4rem; padding: 0 2rem;">
+                                <div class="brand-logo" style="font-size: 2rem; font-weight: bold; color: #ffffff;">
+                                    WACKER NEUSON</div>
+                                <div class="brand-logo" style="font-size: 2rem; font-weight: bold; color: #ffffff;">
+                                    BOBCAT</div>
+                                <div class="brand-logo" style="font-size: 2rem; font-weight: bold; color: #ffffff;">
+                                    CATERPILLAR</div>
+                                <div class="brand-logo" style="font-size: 2rem; font-weight: bold; color: #ffffff;">
+                                    KOMATSU</div>
+                                <div class="brand-logo" style="font-size: 2rem; font-weight: bold; color: #ffffff;">JCB
+                                </div>
+                            </div>
+                            <div style="display: inline-flex; gap: 4rem; padding: 0 2rem;">
+                                <div class="brand-logo" style="font-size: 2rem; font-weight: bold; color: #ffffff;">
+                                    WACKER NEUSON</div>
+                                <div class="brand-logo" style="font-size: 2rem; font-weight: bold; color: #ffffff;">
+                                    BOBCAT</div>
+                                <div class="brand-logo" style="font-size: 2rem; font-weight: bold; color: #ffffff;">
+                                    CATERPILLAR</div>
+                                <div class="brand-logo" style="font-size: 2rem; font-weight: bold; color: #ffffff;">
+                                    KOMATSU</div>
+                                <div class="brand-logo" style="font-size: 2rem; font-weight: bold; color: #ffffff;">JCB
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div style="margin-top: 2rem;">
+                        <p style="color: #FFD700; font-size: 1.2rem;">[Animated Brand Marquee GIF]</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 8: Interactive Features -->
+            <section class="slide-bg"
+                style="height: 100vh; display: flex; align-items: center; justify-content: center;">
+                <div style="position: relative; z-index: 1; text-align: center; max-width: 1200px;">
+                    <h2 style="font-size: 2.5rem; margin-bottom: 3rem;">Interactive Features</h2>
+                    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem;">
+                        <div class="stat-card card-hover" style="padding: 2rem; border-radius: 16px;">
+                            <div class="feature-icon" style="margin: 0 auto 1rem;">
+                                <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#1a1a1a"
+                                    stroke-width="2">
+                                    <path d="M12 2L2 7l10 5 10-5-10-5z" />
+                                    <path d="M2 17l10 5 10-5" />
+                                    <path d="M2 12l10 5 10-5" />
+                                </svg>
+                            </div>
+                            <h3 style="font-size: 1.3rem; margin-bottom: 0.5rem;">Hover Effects</h3>
+                            <p style="color: #cccccc; font-size: 0.9rem;">Scale, shadow & border animations</p>
+                        </div>
+                        <div class="stat-card card-hover" style="padding: 2rem; border-radius: 16px;">
+                            <div class="feature-icon" style="margin: 0 auto 1rem;">
+                                <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#1a1a1a"
+                                    stroke-width="2">
+                                    <circle cx="12" cy="12" r="10" />
+                                    <path d="M12 6v6l4 2" />
+                                </svg>
+                            </div>
+                            <h3 style="font-size: 1.3rem; margin-bottom: 0.5rem;">Smooth Animations</h3>
+                            <p style="color: #cccccc; font-size: 0.9rem;">Framer Motion transitions</p>
+                        </div>
+                        <div class="stat-card card-hover" style="padding: 2rem; border-radius: 16px;">
+                            <div class="feature-icon" style="margin: 0 auto 1rem;">
+                                <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#1a1a1a"
+                                    stroke-width="2">
+                                    <rect x="5" y="2" width="14" height="20" rx="2" />
+                                    <path d="M12 18h.01" />
+                                </svg>
+                            </div>
+                            <h3 style="font-size: 1.3rem; margin-bottom: 0.5rem;">Mobile First</h3>
+                            <p style="color: #cccccc; font-size: 0.9rem;">Responsive touch-friendly design</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 9: Quote System -->
+            <section class="slide-bg"
+                style="height: 100vh; display: flex; align-items: center; justify-content: center;">
+                <div
+                    style="position: relative; z-index: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; max-width: 1200px; align-items: center;">
+                    <div>
+                        <h2 style="font-size: 2.5rem; margin-bottom: 1rem;">Quick Quote System</h2>
+                        <p style="font-size: 1.1rem; color: #cccccc; margin-bottom: 2rem;">Streamlined request process
+                            for busy professionals</p>
+                        <ul style="list-style: none; padding: 0;">
+                            <li style="margin-bottom: 1rem; display: flex; align-items: center;">
+                                <span style="color: #FFD700; margin-right: 1rem;">✓</span>
+                                One-click quote requests
+                            </li>
+                            <li style="margin-bottom: 1rem; display: flex; align-items: center;">
+                                <span style="color: #FFD700; margin-right: 1rem;">✓</span>
+                                WhatsApp integration
+                            </li>
+                            <li style="margin-bottom: 1rem; display: flex; align-items: center;">
+                                <span style="color: #FFD700; margin-right: 1rem;">✓</span>
+                                Quick inquiry dialog
+                            </li>
+                            <li style="margin-bottom: 1rem; display: flex; align-items: center;">
+                                <span style="color: #FFD700; margin-right: 1rem;">✓</span>
+                                Real-time response
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="gif-container">
+                        <!-- Placeholder for Quote System GIF -->
+                        <div
+                            style="background: linear-gradient(135deg, #2a2a2a, #3a3a3a); padding: 3rem; text-align: center; border-radius: 12px;">
+                            <div
+                                style="background: #1a1a1a; border-radius: 8px; padding: 1.5rem; max-width: 300px; margin: 0 auto;">
+                                <div
+                                    style="background: #FFD700; color: #1a1a1a; padding: 0.5rem 1rem; border-radius: 20px; display: inline-block; margin-bottom: 1rem;">
+                                    Quick Inquiry
+                                </div>
+                                <div
+                                    style="background: #333; color: #fff; padding: 0.75rem 1rem; border-radius: 8px; text-align: left; margin-bottom: 0.5rem;">
+                                    Product Name
+                                </div>
+                                <div
+                                    style="background: #333; color: #fff; padding: 0.75rem 1rem; border-radius: 8px; text-align: left; margin-bottom: 0.5rem;">
+                                    Quantity
+                                </div>
+                                <div
+                                    style="background: #FFD700; color: #1a1a1a; padding: 0.75rem 1.5rem; border-radius: 8px; display: inline-block; margin-top: 1rem; font-weight: bold;">
+                                    Send Request →
+                                </div>
+                            </div>
+                            <p style="color: #ffffff; font-size: 1rem; margin-top: 1rem;">[Quote Dialog GIF]</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 10: News & Updates -->
+            <section class="slide-bg"
+                style="height: 100vh; display: flex; align-items: center; justify-content: center;">
+                <div
+                    style="position: relative; z-index: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; max-width: 1200px; align-items: center;">
+                    <div class="gif-container">
+                        <!-- Placeholder for News Section GIF -->
+                        <div
+                            style="background: linear-gradient(135deg, #2a2a2a, #3a3a3a); padding: 3rem; text-align: center; border-radius: 12px;">
+                            <div style="display: flex; gap: 1rem; margin-bottom: 1rem;">
+                                <div style="background: #333; border-radius: 8px; padding: 1rem; flex: 1;">
+                                    <div
+                                        style="background: #FFD700; height: 80px; border-radius: 4px; margin-bottom: 0.5rem;">
+                                    </div>
+                                    <div style="background: #444; height: 12px; border-radius: 4px; width: 80%;"></div>
+                                </div>
+                                <div style="background: #333; border-radius: 8px; padding: 1rem; flex: 1;">
+                                    <div
+                                        style="background: #FFD700; height: 80px; border-radius: 4px; margin-bottom: 0.5rem;">
+                                    </div>
+                                    <div style="background: #444; height: 12px; border-radius: 4px; width: 80%;"></div>
+                                </div>
+                            </div>
+                            <div style="background: #333; border-radius: 8px; padding: 1rem;">
+                                <div style="background: #FFD700; height: 100px; border-radius: 4px;"></div>
+                                <div
+                                    style="background: #444; height: 12px; border-radius: 4px; width: 90%; margin-top: 0.5rem;">
+                                </div>
+                            </div>
+                            <p style="color: #ffffff; font-size: 1rem; margin-top: 1rem;">[News Section GIF]</p>
+                        </div>
+                    </div>
+                    <div>
+                        <h2 style="font-size: 2.5rem; margin-bottom: 1rem;">News & Updates</h2>
+                        <p style="font-size: 1.1rem; color: #cccccc; margin-bottom: 2rem;">Stay informed with the latest
+                            industry news</p>
+                        <ul style="list-style: none; padding: 0;">
+                            <li style="margin-bottom: 1rem; display: flex; align-items: center;">
+                                <span style="color: #FFD700; margin-right: 1rem;">✓</span>
+                                Latest industry updates
+                            </li>
+                            <li style="margin-bottom: 1rem; display: flex; align-items: center;">
+                                <span style="color: #FFD700; margin-right: 1rem;">✓</span>
+                                Company announcements
+                            </li>
+                            <li style="margin-bottom: 1rem; display: flex; align-items: center;">
+                                <span style="color: #FFD700; margin-right: 1rem;">✓</span>
+                                New product launches
+                            </li>
+                            <li style="margin-bottom: 1rem; display: flex; align-items: center;">
+                                <span style="color: #FFD700; margin-right: 1rem;">✓</span>
+                                Technical guides & tips
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 11: Contact & Support -->
+            <section class="slide-bg"
+                style="height: 100vh; display: flex; align-items: center; justify-content: center;">
+                <div style="position: relative; z-index: 1; text-align: center; max-width: 1200px;">
+                    <h2 style="font-size: 2.5rem; margin-bottom: 1rem;">Contact & Support</h2>
+                    <p style="font-size: 1.1rem; color: #cccccc; margin-bottom: 3rem;">We're here to help you 24/7</p>
+                    <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem;">
+                        <div class="stat-card card-hover" style="padding: 2rem; border-radius: 16px;">
+                            <div style="font-size: 2.5rem; margin-bottom: 1rem;">📞</div>
+                            <h3 style="font-size: 1.1rem; margin-bottom: 0.5rem;">Phone</h3>
+                            <p style="color: #FFD700; font-size: 0.9rem;">+966 XX XXX XXXX</p>
+                        </div>
+                        <div class="stat-card card-hover" style="padding: 2rem; border-radius: 16px;">
+                            <div style="font-size: 2.5rem; margin-bottom: 1rem;">📧</div>
+                            <h3 style="font-size: 1.1rem; margin-bottom: 0.5rem;">Email</h3>
+                            <p style="color: #FFD700; font-size: 0.9rem;">info@saudihorizon.com</p>
+                        </div>
+                        <div class="stat-card card-hover" style="padding: 2rem; border-radius: 16px;">
+                            <div style="font-size: 2.5rem; margin-bottom: 1rem;">📍</div>
+                            <h3 style="font-size: 1.1rem; margin-bottom: 0.5rem;">Location</h3>
+                            <p style="color: #FFD700; font-size: 0.9rem;">Riyadh, Saudi Arabia</p>
+                        </div>
+                        <div class="stat-card card-hover" style="padding: 2rem; border-radius: 16px;">
+                            <div style="font-size: 2.5rem; margin-bottom: 1rem;">💬</div>
+                            <h3 style="font-size: 1.1rem; margin-bottom: 0.5rem;">WhatsApp</h3>
+                            <p style="color: #FFD700; font-size: 0.9rem;">+966 XX XXX XXXX</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 12: Thank You -->
+            <section class="slide-bg"
+                style="height: 100vh; display: flex; align-items: center; justify-content: center;">
+                <div style="position: relative; z-index: 1; text-align: center;">
+                    <h1 style="font-size: 3rem; margin-bottom: 2rem; color: #FFD700;">Thank You!</h1>
+                    <p style="font-size: 1.5rem; color: #ffffff; margin-bottom: 1rem;">Ready to Transform Your Business?
+                    </p>
+                    <p style="font-size: 1.1rem; color: #cccccc; margin-bottom: 3rem;">Let's build something great
+                        together</p>
+                    <div style="margin-bottom: 3rem;">
+                        <button class="btn-primary" style="margin-right: 1rem;">Request a Quote</button>
+                        <button class="btn-outline">Contact Us</button>
+                    </div>
+                    <div style="display: flex; justify-content: center; gap: 2rem;">
+                        <div style="text-align: center;">
+                            <p style="color: #FFD700; font-size: 1.2rem; font-weight: bold;">15+</p>
+                            <p style="color: #cccccc; font-size: 0.9rem;">Years</p>
+                        </div>
+                        <div style="text-align: center;">
+                            <p style="color: #FFD700; font-size: 1.2rem; font-weight: bold;">1000+</p>
+                            <p style="color: #cccccc; font-size: 0.9rem;">Customers</p>
+                        </div>
+                        <div style="text-align: center;">
+                            <p style="color: #FFD700; font-size: 1.2rem; font-weight: bold;">720+</p>
+                            <p style="color: #cccccc; font-size: 0.9rem;">Parts</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script>
+        // Initialize Reveal.js
+        Reveal.initialize({
+            hash: true,
+            slideNumber: true,
+            progress: true,
+            center: true,
+            transition: 'slide',
+            backgroundTransition: 'fade'
+        });
+
+        // Progress bar
+        Reveal.on('slidechanged', event => {
+            const progress = ((event.indexh + 1) / Reveal.getTotalSlides()) * 100;
+            document.getElementById('progressBar').style.width = progress + '%';
+            document.getElementById('slideNumber').textContent = (event.indexh + 1) + ' / ' + Reveal.getTotalSlides();
+        });
+
+        // Counter animation
+        function animateCounters() {
+            const counters = document.querySelectorAll('.counter-animation');
+            counters.forEach(counter => {
+                const target = parseInt(counter.getAttribute('data-target'));
+                const duration = 2000;
+                const step = target / (duration / 16);
+                let current = 0;
+
+                const updateCounter = () => {
+                    current += step;
+                    if (current < target) {
+                        counter.textContent = Math.floor(current).toLocaleString() + (target >= 1000 ? '+' : '+');
+                        requestAnimationFrame(updateCounter);
+                    } else {
+                        counter.textContent = target.toLocaleString() + (target >= 1000 ? '+' : '+');
+                    }
+                };
+
+                updateCounter();
+            });
+        }
+
+        // Trigger counter animation when statistics slide is shown
+        Reveal.on('slidechanged', event => {
+            if (event.currentSlide.querySelector('.counter-animation')) {
+                animateCounters();
+            }
+        });
+
+        // Create floating particles
+        function createParticles() {
+            const slides = document.querySelectorAll('.slide-bg');
+            slides.forEach(slide => {
+                for (let i = 0; i < 15; i++) {
+                    const particle = document.createElement('div');
+                    particle.className = 'particle';
+                    particle.style.left = Math.random() * 100 + '%';
+                    particle.style.top = Math.random() * 100 + '%';
+                    particle.style.animationDelay = Math.random() * 3 + 's';
+                    particle.style.width = (Math.random() * 8 + 4) + 'px';
+                    particle.style.height = particle.style.width;
+                    slide.querySelector('div[style*="position: absolute"]')?.appendChild(particle);
+                }
+            });
+        }
+
+        // Initialize particles
+        createParticles();
+
+        // Pulse animation
+        @keyframes pulse {
+            0 %, 100 % { transform: translate(-50 %, -50 %) scale(1); opacity: 0.8; }
+            50 % { transform: translate(-50 %, -50 %) scale(1.1); opacity: 1; }
+        }
+
+        console.log('Saudi Horizon Presentation loaded successfully!');
+    </script>
+</body>
+
+</html>

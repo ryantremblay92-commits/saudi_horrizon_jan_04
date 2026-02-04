@@ -17,7 +17,7 @@ export const Terms: React.FC = () => {
     };
 
     return (
-        <div className="min-h-screen bg-background py-8">
+        <div className="min-h-screen bg-gray-900 text-white py-8">
             <div className="max-w-4xl mx-auto px-4">
                 {/* Breadcrumb */}
                 <Breadcrumb className="mb-8">
@@ -48,10 +48,10 @@ export const Terms: React.FC = () => {
                         <FileText className="w-16 h-16 text-primary" />
                     </div>
                     <h1 className="text-4xl font-bold mb-4">Terms of Service</h1>
-                    <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+                    <p className="text-lg text-gray-200 max-w-2xl mx-auto">
                         Please read these terms of service carefully before using Saudi Horizon's B2B marketplace platform.
                     </p>
-                    <p className="text-sm text-muted-foreground mt-2">Last updated: December 28, 2024 • Effective: January 1, 2025</p>
+                    <p className="text-sm text-gray-400 mt-2">Last updated: December 28, 2024 • Effective: January 1, 2025</p>
                 </div>
 
                 {/* Table of Contents */}
@@ -136,7 +136,7 @@ export const Terms: React.FC = () => {
                 </Card>
 
                 {/* Terms Content */}
-                <div className="space-y-8 text-foreground">
+                <div className="space-y-8 text-white">
                     <section id="acceptance">
                         <h2 className="text-2xl font-bold mb-4 flex items-center gap-2">
                             <Shield className="w-6 h-6 text-primary" />
@@ -151,9 +151,9 @@ export const Terms: React.FC = () => {
                                 These Terms of Service ("Terms") govern your use of the Saudi Horizon B2B marketplace platform,
                                 including all websites, applications, and services provided by Saudi Horizon.
                             </p>
-                            <div className="bg-blue-50 p-4 rounded-lg border-l-4 border-blue-400">
-                                <p className="text-sm">
-                                    <strong>Important:</strong> This platform is intended exclusively for business-to-business transactions.
+                            <div className="bg-blue-900/30 p-4 rounded-lg border-l-4 border-blue-500">
+                                <p className="text-sm text-gray-200">
+                                    <strong className="text-blue-400">Important:</strong> This platform is intended exclusively for business-to-business transactions.
                                     Individual consumers should not use this service for personal purchases.
                                 </p>
                             </div>
@@ -198,9 +198,9 @@ export const Terms: React.FC = () => {
                                 <li>Maintain current and valid contact information</li>
                                 <li>Comply with all applicable laws and regulations</li>
                             </ul>
-                            <div className="bg-amber-50 p-4 rounded-lg border-l-4 border-amber-400">
-                                <p className="text-sm">
-                                    <strong>Business Verification:</strong> Saudi Horizon reserves the right to verify business credentials
+                            <div className="bg-amber-900/30 p-4 rounded-lg border-l-4 border-amber-500">
+                                <p className="text-sm text-gray-200">
+                                    <strong className="text-amber-400">Business Verification:</strong> Saudi Horizon reserves the right to verify business credentials
                                     and may require additional documentation to confirm eligibility.
                                 </p>
                             </div>
@@ -353,12 +353,12 @@ export const Terms: React.FC = () => {
                                 of products supplied by manufacturers. Product warranties are provided by the respective manufacturers.
                             </p>
 
-                            <div className="bg-red-50 p-4 rounded-lg border-l-4 border-red-400">
+                            <div className="bg-red-900/30 p-4 rounded-lg border-l-4 border-red-500">
                                 <div className="flex items-start gap-3">
-                                    <AlertTriangle className="w-5 h-5 text-red-600 mt-0.5" />
+                                    <AlertTriangle className="w-5 h-5 text-red-500 mt-0.5" />
                                     <div>
-                                        <p className="font-semibold text-red-800">Critical Equipment Notice</p>
-                                        <p className="text-sm text-red-700">
+                                        <p className="font-semibold text-red-400">Critical Equipment Notice</p>
+                                        <p className="text-sm text-gray-200">
                                             Construction equipment and spare parts are critical to safety and operations.
                                             Users must verify product specifications and compliance with local regulations before use.
                                         </p>
@@ -449,27 +449,27 @@ export const Terms: React.FC = () => {
                                 If you have any questions about these Terms of Service, please contact us:
                             </p>
 
-                            <div className="bg-muted p-6 rounded-lg">
+                            <div className="bg-gray-800 p-6 rounded-lg">
                                 <div className="space-y-3">
                                     <div className="flex items-center gap-3">
                                         <Mail className="w-5 h-5 text-primary" />
-                                        <span>Email: legal@machinehub.com</span>
+                                        <span className="text-white">Email: legal@machinehub.com</span>
                                     </div>
                                     <div className="flex items-center gap-3">
                                         <Phone className="w-5 h-5 text-primary" />
-                                        <span>Phone: +971 50 123 4567</span>
+                                        <span className="text-white">Phone: +971 50 123 4567</span>
                                     </div>
                                     <div className="flex items-start gap-3">
                                         <Shield className="w-5 h-5 text-primary mt-0.5" />
                                         <div>
-                                            <p className="font-semibold">Legal Department</p>
-                                            <p className="text-sm text-muted-foreground">Saudi Horizon, Dubai, UAE</p>
+                                            <p className="font-semibold text-white">Legal Department</p>
+                                            <p className="text-sm text-gray-400">Saudi Horizon, Dubai, UAE</p>
                                         </div>
                                     </div>
                                 </div>
                             </div>
 
-                            <p className="text-sm text-muted-foreground">
+                            <p className="text-sm text-gray-400">
                                 For urgent legal matters, please call our legal department directly.
                             </p>
                         </div>
@@ -477,8 +477,8 @@ export const Terms: React.FC = () => {
                 </div>
 
                 {/* Footer Actions */}
-                <div className="text-center mt-12 pt-8 border-t border-slate-200">
-                    <p className="text-sm text-muted-foreground mb-4">
+                <div className="text-center mt-12 pt-8 border-t border-gray-700">
+                    <p className="text-sm text-gray-400 mb-4">
                         These terms of service were last updated on December 28, 2024.
                     </p>
                     <div className="flex flex-col sm:flex-row gap-4 justify-center">

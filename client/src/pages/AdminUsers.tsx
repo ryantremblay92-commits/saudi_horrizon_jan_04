@@ -1,23 +1,27 @@
-import React, { useState, useEffect } from 'react';
-import { 
-  Search, 
-  Filter, 
-  Download, 
-  UserPlus, 
-  MoreHorizontal, 
-  Eye, 
-  Edit3, 
+import { useState, useEffect } from 'react';
+import {
+  Search,
+  Download,
+  UserPlus,
+  MoreHorizontal,
+  Eye,
+  Edit3,
   Trash2,
   Shield,
   ShieldCheck,
   UserX,
   UserCheck,
-  ChevronDown,
   CheckSquare,
-  Square
+  Square,
+  ChevronLeft,
+  ChevronRight,
+  ChevronsLeft,
+  ChevronsRight
 } from 'lucide-react';
 import { getUsers, updateUserRole, updateUserStatus, bulkUpdateUsers, exportUsers } from '@/api/admin';
 import type { User } from '@/api/admin';
+import { Button } from '@/components/ui/button';
+import { StatusBadge } from '@/components/admin/StatusBadge';
 
 export function AdminUsers() {
   const [users, setUsers] = useState<User[]>([]);
@@ -29,8 +33,6 @@ export function AdminUsers() {
   const [statusFilter, setStatusFilter] = useState('all');
   const [selectedUsers, setSelectedUsers] = useState<Set<string>>(new Set());
   const [showBulkActions, setShowBulkActions] = useState(false);
-  const [editingUser, setEditingUser] = useState<User | null>(null);
-  const [showEditModal, setShowEditModal] = useState(false);
   const [currentPage, setCurrentPage] = useState(1);
   const [usersPerPage] = useState(10);
 
@@ -59,22 +61,19 @@ export function AdminUsers() {
   const filterUsers = () => {
     let filtered = users;
 
-    // Search filter
     if (searchTerm) {
-      filtered = filtered.filter(user => 
+      filtered = filtered.filter(user =>
         user.email.toLowerCase().includes(searchTerm.toLowerCase()) ||
         user._id.toLowerCase().includes(searchTerm.toLowerCase())
       );
     }
 
-    // Role filter
     if (roleFilter !== 'all') {
       filtered = filtered.filter(user => user.role === roleFilter);
     }
 
-    // Status filter
     if (statusFilter !== 'all') {
-      filtered = filtered.filter(user => 
+      filtered = filtered.filter(user =>
         statusFilter === 'active' ? user.isActive : !user.isActive
       );
     }
@@ -109,7 +108,7 @@ export function AdminUsers() {
   const handleRoleChange = async (userId: string, newRole: string) => {
     try {
       await updateUserRole(userId, newRole);
-      await loadUsers(); // Refresh the list
+      await loadUsers();
     } catch (err: any) {
       console.error('Failed to update user role:', err);
       setError(err.response?.data?.message || 'Failed to update user role');
@@ -119,19 +118,19 @@ export function AdminUsers() {
   const handleStatusChange = async (userId: string, newStatus: boolean) => {
     try {
       await updateUserStatus(userId, newStatus);
-      await loadUsers(); // Refresh the list
+      await loadUsers();
     } catch (err: any) {
       console.error('Failed to update user status:', err);
       setError(err.response?.data?.message || 'Failed to update user status');
     }
   };
 
-  const handleBulkUpdate = async (action: string, value?: any) => {
+  const handleBulkUpdate = async (action: string) => {
     if (selectedUsers.size === 0) return;
 
     try {
       const userIds = Array.from(selectedUsers);
-      
+
       switch (action) {
         case 'activate':
           await bulkUpdateUsers(userIds, { isActive: true });
@@ -182,31 +181,25 @@ export function AdminUsers() {
   };
 
   const totalPages = Math.ceil(filteredUsers.length / usersPerPage);
-
   const roles = ['user', 'admin'];
-  const statusOptions = [
-    { value: 'all', label: 'All Status' },
-    { value: 'active', label: 'Active' },
-    { value: 'inactive', label: 'Inactive' }
-  ];
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-gray-50 p-6">
+      <div className="min-h-screen bg-gray-900 p-6">
         <div className="max-w-7xl mx-auto">
           <div className="mb-6">
-            <div className="h-8 bg-gray-200 rounded w-1/4 mb-2 animate-pulse"></div>
-            <div className="h-4 bg-gray-200 rounded w-1/2 animate-pulse"></div>
+            <div className="h-8 bg-gray-700 rounded w-1/4 mb-2 animate-pulse"></div>
+            <div className="h-4 bg-gray-700 rounded w-1/2 animate-pulse"></div>
           </div>
-          <div className="bg-white rounded-lg shadow-sm border border-gray-200">
+          <div className="bg-gray-800 rounded-lg border border-gray-700">
             <div className="p-6">
               <div className="space-y-4">
                 {[...Array(5)].map((_, i) => (
                   <div key={i} className="flex items-center space-x-4">
-                    <div className="w-4 h-4 bg-gray-200 rounded animate-pulse"></div>
-                    <div className="flex-1 h-4 bg-gray-200 rounded animate-pulse"></div>
-                    <div className="w-20 h-4 bg-gray-200 rounded animate-pulse"></div>
-                    <div className="w-16 h-4 bg-gray-200 rounded animate-pulse"></div>
+                    <div className="w-4 h-4 bg-gray-700 rounded animate-pulse"></div>
+                    <div className="flex-1 h-4 bg-gray-700 rounded animate-pulse"></div>
+                    <div className="w-20 h-4 bg-gray-700 rounded animate-pulse"></div>
+                    <div className="w-16 h-4 bg-gray-700 rounded animate-pulse"></div>
                   </div>
                 ))}
               </div>
@@ -218,42 +211,40 @@ export function AdminUsers() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-gray-900">
       {/* Header */}
-      <div className="bg-white shadow-sm border-b border-gray-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+      <div className="bg-gray-800 border-b border-gray-700">
+        <div className="max-w-7xl mx-auto px-6 py-6">
           <div className="flex items-center justify-between">
             <div>
-              <h1 className="text-3xl font-bold text-gray-900">Users</h1>
-              <p className="text-gray-600 mt-1">Manage user accounts and permissions</p>
+              <h1 className="text-3xl font-bold text-white">Users</h1>
+              <p className="text-gray-400 mt-1">Manage user accounts and permissions</p>
             </div>
-            <div className="flex items-center space-x-3">
-              <button
-                onClick={handleExport}
-                disabled={selectedUsers.size === 0}
-                className="bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 transition-colors flex items-center space-x-2 disabled:bg-gray-300 disabled:cursor-not-allowed"
-              >
-                <Download className="w-4 h-4" />
-                <span>Export</span>
-              </button>
-            </div>
+            <Button
+              onClick={handleExport}
+              disabled={selectedUsers.size === 0}
+              className="bg-green-600 text-white hover:bg-green-700 disabled:bg-gray-700 disabled:text-gray-400"
+            >
+              <Download className="w-4 h-4 mr-2" />
+              Export
+            </Button>
           </div>
         </div>
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div className="max-w-7xl mx-auto px-6 py-8">
         {/* Filters and Search */}
-        <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6 mb-6">
+        <div className="bg-gray-800 rounded-lg border border-gray-700 p-6 mb-6">
           <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
             {/* Search */}
-            <div className="relative">
-              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
+            <div className="relative md:col-span-2">
+              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-500 w-4 h-4" />
               <input
                 type="text"
-                placeholder="Search users..."
+                placeholder="Search users by email or ID..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                className="pl-10 pr-4 py-2 w-full border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                className="pl-10 pr-4 py-2 w-full bg-gray-700 border border-gray-600 rounded-lg text-white placeholder:text-gray-400 focus:outline-none focus:border-primary transition-colors"
               />
             </div>
 
@@ -261,7 +252,7 @@ export function AdminUsers() {
             <select
               value={roleFilter}
               onChange={(e) => setRoleFilter(e.target.value)}
-              className="px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              className="px-3 py-2 bg-gray-700 border border-gray-600 rounded-lg text-white focus:outline-none focus:border-primary"
             >
               <option value="all">All Roles</option>
               <option value="user">User</option>
@@ -272,52 +263,51 @@ export function AdminUsers() {
             <select
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value)}
-              className="px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              className="px-3 py-2 bg-gray-700 border border-gray-600 rounded-lg text-white focus:outline-none focus:border-primary"
             >
-              {statusOptions.map(option => (
-                <option key={option.value} value={option.value}>{option.label}</option>
-              ))}
+              <option value="all">All Status</option>
+              <option value="active">Active</option>
+              <option value="inactive">Inactive</option>
             </select>
-
-            {/* Results Count */}
-            <div className="flex items-center justify-end text-sm text-gray-600">
-              {filteredUsers.length} user{filteredUsers.length !== 1 ? 's' : ''} found
-            </div>
           </div>
         </div>
 
         {/* Bulk Actions */}
         {showBulkActions && (
-          <div className="bg-blue-50 border border-blue-200 rounded-lg p-4 mb-6">
+          <div className="bg-blue-900/30 border border-blue-700 rounded-lg p-4 mb-6">
             <div className="flex items-center justify-between">
-              <span className="text-sm font-medium text-blue-800">
+              <span className="text-sm font-medium text-blue-300">
                 {selectedUsers.size} user{selectedUsers.size !== 1 ? 's' : ''} selected
               </span>
               <div className="flex items-center space-x-2">
-                <button
+                <Button
                   onClick={() => handleBulkUpdate('activate')}
-                  className="bg-green-600 text-white px-3 py-1 rounded text-sm hover:bg-green-700 transition-colors"
+                  size="sm"
+                  className="bg-green-600 text-white hover:bg-green-700"
                 >
                   Activate
-                </button>
-                <button
+                </Button>
+                <Button
                   onClick={() => handleBulkUpdate('deactivate')}
-                  className="bg-red-600 text-white px-3 py-1 rounded text-sm hover:bg-red-700 transition-colors"
+                  size="sm"
+                  className="bg-red-600 text-white hover:bg-red-700"
                 >
                   Deactivate
-                </button>
-                <button
+                </Button>
+                <Button
                   onClick={() => handleBulkUpdate('make-admin')}
-                  className="bg-purple-600 text-white px-3 py-1 rounded text-sm hover:bg-purple-700 transition-colors"
+                  size="sm"
+                  className="bg-purple-600 text-white hover:bg-purple-700"
                 >
                   Make Admin
-                </button>
-                <button
+                </Button>
+                <Button
                   onClick={() => handleBulkUpdate('make-user')}
-                  className="bg-gray-600 text-white px-3 py-1 rounded text-sm hover:bg-gray-700 transition-colors"
+                  size="sm"
+                  className="bg-gray-600 text-white hover:bg-gray-700"
                 >
                   Make User
-                </button>
+                </Button>
               </div>
             </div>
           </div>
@@ -325,7 +315,7 @@ export function AdminUsers() {
 
         {/* Error Display */}
         {error && (
-          <div className="bg-red-50 border border-red-200 rounded-lg p-4 mb-6">
+          <div className="bg-red-900/30 border border-red-700 rounded-lg p-4 mb-6">
             <div className="flex">
               <div className="flex-shrink-0">
                 <svg className="h-5 w-5 text-red-400" viewBox="0 0 20 20" fill="currentColor">
@@ -333,8 +323,8 @@ export function AdminUsers() {
                 </svg>
               </div>
               <div className="ml-3">
-                <h3 className="text-sm font-medium text-red-800">Error</h3>
-                <div className="mt-2 text-sm text-red-700">
+                <h3 className="text-sm font-medium text-red-300">Error</h3>
+                <div className="mt-2 text-sm text-red-400">
                   <p>{error}</p>
                 </div>
               </div>
@@ -342,16 +332,21 @@ export function AdminUsers() {
           </div>
         )}
 
+        {/* Results Count */}
+        <div className="flex items-center justify-end text-sm text-gray-400 mb-4">
+          {filteredUsers.length} user{filteredUsers.length !== 1 ? 's' : ''} found
+        </div>
+
         {/* Users Table */}
-        <div className="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden">
+        <div className="bg-gray-800 rounded-lg border border-gray-700 overflow-hidden">
           <div className="overflow-x-auto">
-            <table className="min-w-full divide-y divide-gray-200">
-              <thead className="bg-gray-50">
+            <table className="min-w-full divide-y divide-gray-700">
+              <thead className="bg-gray-700/50">
                 <tr>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider">
                     <button
                       onClick={handleSelectAll}
-                      className="flex items-center space-x-1 hover:text-gray-700"
+                      className="flex items-center space-x-1 hover:text-white"
                     >
                       {selectedUsers.size === getPaginatedUsers().length && getPaginatedUsers().length > 0 ? (
                         <CheckSquare className="w-4 h-4" />
@@ -360,33 +355,33 @@ export function AdminUsers() {
                       )}
                     </button>
                   </th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider">
                     User
                   </th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider">
                     Role
                   </th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider">
                     Status
                   </th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider">
                     Created
                   </th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider">
                     Last Login
                   </th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider">
                     Actions
                   </th>
                 </tr>
               </thead>
-              <tbody className="bg-white divide-y divide-gray-200">
+              <tbody className="bg-gray-800 divide-y divide-gray-700">
                 {getPaginatedUsers().map((user) => (
-                  <tr key={user._id} className="hover:bg-gray-50">
+                  <tr key={user._id} className="hover:bg-gray-700/30 transition-colors">
                     <td className="px-6 py-4 whitespace-nowrap">
                       <button
                         onClick={() => handleSelectUser(user._id)}
-                        className="text-gray-400 hover:text-gray-600"
+                        className="text-gray-400 hover:text-white"
                       >
                         {selectedUsers.has(user._id) ? (
                           <CheckSquare className="w-4 h-4" />
@@ -397,7 +392,7 @@ export function AdminUsers() {
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap">
                       <div>
-                        <div className="text-sm font-medium text-gray-900">{user.email}</div>
+                        <div className="text-sm font-medium text-white">{user.email}</div>
                         <div className="text-sm text-gray-500">ID: {user._id.slice(-8)}</div>
                       </div>
                     </td>
@@ -405,7 +400,7 @@ export function AdminUsers() {
                       <select
                         value={user.role}
                         onChange={(e) => handleRoleChange(user._id, e.target.value)}
-                        className="text-sm border border-gray-300 rounded px-2 py-1 focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                        className="text-sm bg-gray-700 border border-gray-600 rounded px-2 py-1 text-white focus:outline-none focus:border-primary"
                       >
                         {roles.map(role => (
                           <option key={role} value={role}>
@@ -415,39 +410,20 @@ export function AdminUsers() {
                       </select>
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap">
-                      <button
-                        onClick={() => handleStatusChange(user._id, !user.isActive)}
-                        className={`inline-flex items-center px-2 py-1 rounded-full text-xs font-medium ${
-                          user.isActive
-                            ? 'bg-green-100 text-green-800 hover:bg-green-200'
-                            : 'bg-red-100 text-red-800 hover:bg-red-200'
-                        } transition-colors`}
-                      >
-                        {user.isActive ? (
-                          <>
-                            <UserCheck className="w-3 h-3 mr-1" />
-                            Active
-                          </>
-                        ) : (
-                          <>
-                            <UserX className="w-3 h-3 mr-1" />
-                            Inactive
-                          </>
-                        )}
-                      </button>
+                      <StatusBadge status={user.isActive ? 'active' : 'inactive'} />
                     </td>
-                    <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                    <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-400">
                       {formatDate(user.createdAt)}
                     </td>
-                    <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                    <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-400">
                       {user.lastLoginAt ? formatDate(user.lastLoginAt) : 'Never'}
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
                       <div className="flex items-center space-x-2">
                         {user.role === 'admin' ? (
-                          <ShieldCheck className="w-4 h-4 text-purple-600" />
+                          <ShieldCheck className="w-4 h-4 text-purple-500" />
                         ) : (
-                          <Shield className="w-4 h-4 text-gray-400" />
+                          <Shield className="w-4 h-4 text-gray-500" />
                         )}
                       </div>
                     </td>
@@ -459,27 +435,29 @@ export function AdminUsers() {
 
           {/* Pagination */}
           {totalPages > 1 && (
-            <div className="bg-white px-4 py-3 border-t border-gray-200 sm:px-6">
+            <div className="bg-gray-800 px-4 py-3 border-t border-gray-700">
               <div className="flex items-center justify-between">
                 <div className="flex-1 flex justify-between sm:hidden">
-                  <button
+                  <Button
                     onClick={() => setCurrentPage(Math.max(1, currentPage - 1))}
                     disabled={currentPage === 1}
-                    className="relative inline-flex items-center px-4 py-2 border border-gray-300 text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 disabled:bg-gray-100 disabled:cursor-not-allowed"
+                    variant="outline"
+                    className="border-gray-600 text-gray-300 hover:bg-gray-700"
                   >
                     Previous
-                  </button>
-                  <button
+                  </Button>
+                  <Button
                     onClick={() => setCurrentPage(Math.min(totalPages, currentPage + 1))}
                     disabled={currentPage === totalPages}
-                    className="ml-3 relative inline-flex items-center px-4 py-2 border border-gray-300 text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 disabled:bg-gray-100 disabled:cursor-not-allowed"
+                    variant="outline"
+                    className="border-gray-600 text-gray-300 hover:bg-gray-700"
                   >
                     Next
-                  </button>
+                  </Button>
                 </div>
                 <div className="hidden sm:flex-1 sm:flex sm:items-center sm:justify-between">
                   <div>
-                    <p className="text-sm text-gray-700">
+                    <p className="text-sm text-gray-400">
                       Showing{' '}
                       <span className="font-medium">{(currentPage - 1) * usersPerPage + 1}</span>
                       {' '}to{' '}
@@ -491,40 +469,46 @@ export function AdminUsers() {
                       {' '}results
                     </p>
                   </div>
-                  <div>
-                    <nav className="relative z-0 inline-flex rounded-md shadow-sm -space-x-px">
-                      <button
-                        onClick={() => setCurrentPage(Math.max(1, currentPage - 1))}
-                        disabled={currentPage === 1}
-                        className="relative inline-flex items-center px-2 py-2 rounded-l-md border border-gray-300 bg-white text-sm font-medium text-gray-500 hover:bg-gray-50 disabled:bg-gray-100 disabled:cursor-not-allowed"
-                      >
-                        Previous
-                      </button>
-                      {[...Array(Math.min(5, totalPages))].map((_, i) => {
-                        const page = i + Math.max(1, currentPage - 2);
-                        if (page > totalPages) return null;
-                        return (
-                          <button
-                            key={page}
-                            onClick={() => setCurrentPage(page)}
-                            className={`relative inline-flex items-center px-4 py-2 border text-sm font-medium ${
-                              page === currentPage
-                                ? 'z-10 bg-blue-50 border-blue-500 text-blue-600'
-                                : 'bg-white border-gray-300 text-gray-500 hover:bg-gray-50'
-                            }`}
-                          >
-                            {page}
-                          </button>
-                        );
-                      })}
-                      <button
-                        onClick={() => setCurrentPage(Math.min(totalPages, currentPage + 1))}
-                        disabled={currentPage === totalPages}
-                        className="relative inline-flex items-center px-2 py-2 rounded-r-md border border-gray-300 bg-white text-sm font-medium text-gray-500 hover:bg-gray-50 disabled:bg-gray-100 disabled:cursor-not-allowed"
-                      >
-                        Next
-                      </button>
-                    </nav>
+                  <div className="flex items-center gap-2">
+                    <Button
+                      variant="outline"
+                      size="icon"
+                      onClick={() => setCurrentPage(1)}
+                      disabled={currentPage === 1}
+                      className="h-8 w-8 border-gray-600 text-gray-300 hover:bg-gray-700"
+                    >
+                      <ChevronsLeft className="h-4 w-4" />
+                    </Button>
+                    <Button
+                      variant="outline"
+                      size="icon"
+                      onClick={() => setCurrentPage(Math.max(1, currentPage - 1))}
+                      disabled={currentPage === 1}
+                      className="h-8 w-8 border-gray-600 text-gray-300 hover:bg-gray-700"
+                    >
+                      <ChevronLeft className="h-4 w-4" />
+                    </Button>
+                    <span className="text-sm text-gray-400">
+                      Page {currentPage} of {totalPages}
+                    </span>
+                    <Button
+                      variant="outline"
+                      size="icon"
+                      onClick={() => setCurrentPage(Math.min(totalPages, currentPage + 1))}
+                      disabled={currentPage === totalPages}
+                      className="h-8 w-8 border-gray-600 text-gray-300 hover:bg-gray-700"
+                    >
+                      <ChevronRight className="h-4 w-4" />
+                    </Button>
+                    <Button
+                      variant="outline"
+                      size="icon"
+                      onClick={() => setCurrentPage(totalPages)}
+                      disabled={currentPage === totalPages}
+                      className="h-8 w-8 border-gray-600 text-gray-300 hover:bg-gray-700"
+                    >
+                      <ChevronsRight className="h-4 w-4" />
+                    </Button>
                   </div>
                 </div>
               </div>

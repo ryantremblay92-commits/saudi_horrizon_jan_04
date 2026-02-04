@@ -17,7 +17,7 @@ export const Privacy: React.FC = () => {
     };
 
     return (
-        <div className="min-h-screen bg-background py-8">
+        <div className="min-h-screen bg-gray-900 text-white py-8">
             <div className="max-w-4xl mx-auto px-4">
                 {/* Breadcrumb */}
                 <Breadcrumb className="mb-8">
@@ -48,11 +48,11 @@ export const Privacy: React.FC = () => {
                         <Shield className="w-16 h-16 text-primary" />
                     </div>
                     <h1 className="text-4xl font-bold mb-4">Privacy Policy</h1>
-                    <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+                    <p className="text-lg text-gray-200 max-w-2xl mx-auto">
                         Your privacy is important to us. This policy explains how Saudi Horizon collects,
                         uses, and protects your personal information.
                     </p>
-                    <p className="text-sm text-muted-foreground mt-2">Last updated: December 28, 2024</p>
+                    <p className="text-sm text-gray-400 mt-2">Last updated: December 28, 2024</p>
                 </div>
 
                 {/* Table of Contents */}
@@ -113,7 +113,7 @@ export const Privacy: React.FC = () => {
                 </Card>
 
                 {/* Privacy Policy Content */}
-                <div className="space-y-8 text-foreground">
+                <div className="space-y-8 text-white">
                     <section id="information-collection">
                         <h2 className="text-2xl font-bold mb-4 flex items-center gap-2">
                             <Eye className="w-6 h-6 text-primary" />
@@ -279,27 +279,27 @@ export const Privacy: React.FC = () => {
                                 If you have any questions about this Privacy Policy or our data practices, please contact us:
                             </p>
 
-                            <div className="bg-muted p-6 rounded-lg">
+                            <div className="bg-gray-800 p-6 rounded-lg">
                                 <div className="space-y-3">
                                     <div className="flex items-center gap-3">
                                         <Mail className="w-5 h-5 text-primary" />
-                                        <span>Email: privacy@machinehub.com</span>
+                                        <span className="text-white">Email: privacy@machinehub.com</span>
                                     </div>
                                     <div className="flex items-center gap-3">
                                         <Phone className="w-5 h-5 text-primary" />
-                                        <span>Phone: +971 50 123 4567</span>
+                                        <span className="text-white">Phone: +971 50 123 4567</span>
                                     </div>
                                     <div className="flex items-start gap-3">
                                         <Shield className="w-5 h-5 text-primary mt-0.5" />
                                         <div>
-                                            <p className="font-semibold">Data Protection Officer</p>
-                                            <p className="text-sm text-muted-foreground">Saudi Horizon, Dubai, UAE</p>
+                                            <p className="font-semibold text-white">Data Protection Officer</p>
+                                            <p className="text-sm text-gray-400">Saudi Horizon, Dubai, UAE</p>
                                         </div>
                                     </div>
                                 </div>
                             </div>
 
-                            <p className="text-sm text-muted-foreground">
+                            <p className="text-sm text-gray-400">
                                 We will respond to your inquiry within 30 days of receipt.
                             </p>
                         </div>
@@ -307,8 +307,8 @@ export const Privacy: React.FC = () => {
                 </div>
 
                 {/* Footer Actions */}
-                <div className="text-center mt-12 pt-8 border-t border-slate-200">
-                    <p className="text-sm text-muted-foreground mb-4">
+                <div className="text-center mt-12 pt-8 border-t border-gray-700">
+                    <p className="text-sm text-gray-400 mb-4">
                         This privacy policy was last updated on December 28, 2024.
                     </p>
                     <div className="flex flex-col sm:flex-row gap-4 justify-center">

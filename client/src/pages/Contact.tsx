@@ -43,7 +43,7 @@ export const Contact: React.FC = () => {
     const message = encodeURIComponent(
       `Name: ${formData.name}\nEmail: ${formData.email}\nPhone: ${formData.phone}\nCompany: ${formData.company}\nSubject: ${formData.subject}\n\nMessage: ${formData.message}`
     );
-    window.open(`https://wa.me/971501234567?text=${message}`, '_blank');
+    window.open(`https://wa.me/966570196677?text=${message}`, '_blank');
 
     toast({
       title: 'Message Sent',
@@ -61,7 +61,7 @@ export const Contact: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-background py-8">
+    <div className="min-h-screen bg-gray-900 text-white py-8">
       <div className="max-w-6xl mx-auto px-4">
         {/* Breadcrumb */}
         <Breadcrumb className="mb-8">
@@ -76,37 +76,37 @@ export const Contact: React.FC = () => {
           </BreadcrumbList>
         </Breadcrumb>
 
-        <h1 className="text-3xl font-bold mb-8">Contact Us</h1>
+        <h1 className="text-3xl font-bold mb-8 text-white">Contact Us</h1>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           {/* Contact Information */}
           <div className="space-y-6">
             <AnimatedCard delay={0.1}>
-              <Card>
+              <Card className="bg-gray-800 border-gray-700">
                 <CardHeader>
-                  <CardTitle className="flex items-center gap-2">
+                  <CardTitle className="flex items-center gap-2 text-white">
                     <Phone className="w-5 h-5" />
                     Phone
                   </CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <p className="text-lg font-semibold">+971 50 123 4567</p>
-                  <p className="text-sm text-muted-foreground">Available 24/7</p>
+                  <p className="text-lg font-semibold text-white">+966 57 019 6677</p>
+                  <p className="text-sm text-gray-300">Available 24/7 (WhatsApp)</p>
                 </CardContent>
               </Card>
             </AnimatedCard>
 
             <AnimatedCard delay={0.2}>
-              <Card>
+              <Card className="bg-gray-800 border-gray-700">
                 <CardHeader>
-                  <CardTitle className="flex items-center gap-2">
+                  <CardTitle className="flex items-center gap-2 text-white">
                     <Mail className="w-5 h-5" />
                     Email
                   </CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <p className="text-lg font-semibold">sales@machinehub.com</p>
-                  <p className="text-sm text-muted-foreground">
+                  <p className="text-lg font-semibold text-white">salehma@saudihorizon.online</p>
+                  <p className="text-sm text-gray-300">
                     Response within 24 hours
                   </p>
                 </CardContent>
@@ -114,17 +114,17 @@ export const Contact: React.FC = () => {
             </AnimatedCard>
 
             <AnimatedCard delay={0.3}>
-              <Card>
+              <Card className="bg-gray-800 border-gray-700">
                 <CardHeader>
-                  <CardTitle className="flex items-center gap-2">
+                  <CardTitle className="flex items-center gap-2 text-white">
                     <MapPin className="w-5 h-5" />
                     Location
                   </CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <p className="text-lg font-semibold">Dubai, UAE</p>
-                  <p className="text-sm text-muted-foreground">
-                    123 Business Street, Dubai
+                  <p className="text-lg font-semibold text-white">Al-Noor Mall, Kuwait Bay</p>
+                  <p className="text-sm text-gray-300">
+                    Al-Noor District, Saudi Arabia
                   </p>
                 </CardContent>
               </Card>
@@ -146,9 +146,9 @@ export const Contact: React.FC = () => {
           {/* Contact Form */}
           <div className="lg:col-span-2">
             <AnimatedCard delay={0.2}>
-              <Card>
+              <Card className="bg-gray-800 border-gray-700">
                 <CardHeader>
-                  <CardTitle>Send us a Message</CardTitle>
+                  <CardTitle className="text-white">Send us a Message</CardTitle>
                 </CardHeader>
                 <CardContent>
                   <motion.form

@@ -3,10 +3,25 @@ import { Button } from "./ui/button"
 import { Input } from "./ui/input"
 import { useNavigate } from "react-router-dom"
 import { useToast } from "@/hooks/useToast"
+import { useEffect, useState } from "react"
+import { getCategories, Category } from "@/api/categories"
 
 export function Footer() {
   const navigate = useNavigate()
   const { toast } = useToast()
+  const [categories, setCategories] = useState<Category[]>([])
+
+  useEffect(() => {
+    const loadCategories = async () => {
+      try {
+        const res = await getCategories()
+        setCategories(res.categories)
+      } catch (error) {
+        console.error('Error loading categories:', error)
+      }
+    }
+    loadCategories()
+  }, [])
 
   const handleNewsletterSubmit = (e: React.FormEvent) => {
     e.preventDefault()
@@ -20,18 +35,16 @@ export function Footer() {
     { name: "Home", path: "/" },
     { name: "Spare Parts", path: "/products" },
     { name: "Machinery", path: "/machinery" },
-    { name: "News", path: "/news" },
     { name: "About Us", path: "/about" },
     { name: "Contact", path: "/contact" },
   ]
 
-  const services = [
-    "Spare Parts Supply",
-    "Machinery Sales",
-    "Technical Support",
-    "Maintenance Services",
-    "Equipment Rental",
-    "After-sales Service",
+  // Use top 8 categories from database
+  const topCategories = categories.slice(0, 8)
+
+  const locations = [
+    { city: "Al-Noor Mall, Kuwait Bay", address: "Al-Noor District" },
+    { city: "Omar bin Al-Khattab Street", address: "Bujwaar Kuwait Bay" },
   ]
 
   const socialLinks = [
@@ -42,25 +55,33 @@ export function Footer() {
   ]
 
   return (
-    <footer className="bg-slate-900 text-slate-300">
+    <footer className="bg-gray-900 text-white">
       {/* Main Footer Content */}
-      <div className="container mx-auto px-6 py-12">
+      <div className="max-w-7xl mx-auto px-6 py-12">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
           {/* Company Info */}
           <div className="space-y-4">
-            <h3 className="text-xl font-bold text-white">Saudi Horizon</h3>
-            <p className="text-sm leading-relaxed">
-              Leading B2B marketplace for construction machinery spare parts and equipment.
-              Serving 5000+ customers across 50+ countries with genuine, certified products.
+            <div className="flex items-center gap-2">
+              <div className="w-10 h-10 bg-primary rounded-lg flex items-center justify-center">
+                <span className="text-white font-bold text-xl">SH</span>
+              </div>
+              <div>
+                <h3 className="text-lg font-bold text-white">Saudi Horizon Co.</h3>
+                <p className="text-xs text-gray-400">شركة الأفق السعودية</p>
+              </div>
+            </div>
+            <p className="text-sm leading-relaxed text-gray-300">
+              Your trusted partner for all heavy equipment spare parts.
+              ANC brand specialist for engine, turbocharger, electrical, transmission, and hydraulic parts.
             </p>
-            <div className="flex space-x-4">
+            <div className="flex space-x-3">
               {socialLinks.map((social) => (
                 <a
                   key={social.label}
                   href={social.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-slate-400 hover:text-blue-400 transition-colors duration-200"
+                  className="text-gray-400 hover:text-primary transition-colors duration-200"
                   aria-label={social.label}
                 >
                   <social.icon className="w-5 h-5" />
@@ -77,7 +98,7 @@ export function Footer() {
                 <li key={link.name}>
                   <button
                     onClick={() => navigate(link.path)}
-                    className="text-sm hover:text-blue-400 transition-colors duration-200 text-left"
+                    className="text-sm text-gray-300 hover:text-primary transition-colors duration-200 text-left"
                   >
                     {link.name}
                   </button>
@@ -86,13 +107,18 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Services */}
+          {/* Services / Categories */}
           <div className="space-y-4">
-            <h4 className="text-lg font-semibold text-white">Our Services</h4>
+            <h4 className="text-lg font-semibold text-white">Our Products</h4>
             <ul className="space-y-2">
-              {services.map((service) => (
-                <li key={service} className="text-sm">
-                  {service}
+              {topCategories.map((category) => (
+                <li key={category.name}>
+                  <button
+                    onClick={() => navigate('/products', { state: { category: category.name } })}
+                    className="text-sm text-gray-300 hover:text-primary transition-colors duration-200 text-left"
+                  >
+                    {category.name.replace(' GROUP', '').replace('&', '&')}
+                  </button>
                 </li>
               ))}
             </ul>
@@ -100,27 +126,31 @@ export function Footer() {
 
           {/* Contact Info & Newsletter */}
           <div className="space-y-4">
-            <h4 className="text-lg font-semibold text-white">Contact Info</h4>
+            <h4 className="text-lg font-semibold text-white">Contact Us</h4>
             <div className="space-y-3">
               <div className="flex items-center space-x-3">
-                <Phone className="w-4 h-4 text-blue-400 flex-shrink-0" />
-                <span className="text-sm">+971 50 123 4567</span>
+                <Phone className="w-4 h-4 text-primary flex-shrink-0" />
+                <span className="text-sm text-gray-300">+966 57 019 6677</span>
               </div>
               <div className="flex items-center space-x-3">
-                <Mail className="w-4 h-4 text-blue-400 flex-shrink-0" />
-                <span className="text-sm">sales@machinehub.com</span>
+                <Mail className="w-4 h-4 text-primary flex-shrink-0" />
+                <span className="text-sm text-gray-300">salehma@saudihorizon.online</span>
               </div>
               <div className="flex items-start space-x-3">
-                <MapPin className="w-4 h-4 text-blue-400 flex-shrink-0 mt-0.5" />
-                <span className="text-sm">123 Business Street, Dubai, UAE</span>
+                <MapPin className="w-4 h-4 text-primary flex-shrink-0 mt-0.5" />
+                <span className="text-sm text-gray-300">
+                  Al-Noor Mall, Bujwaar Kuwait Bay<br />
+                  Al-Ahli Bank (SNB), Omar bin Al-Khattab Street<br />
+                  Al-Noor District
+                </span>
               </div>
             </div>
 
             <Button
               variant="outline"
               size="sm"
-              onClick={() => window.open('https://wa.me/971501234567', '_blank')}
-              className="border-green-600 text-green-400 hover:bg-green-600 hover:text-white transition-colors duration-200"
+              onClick={() => window.open('https://wa.me/966570196677', '_blank')}
+              className="border-primary text-primary hover:bg-primary hover:text-white transition-colors duration-200 mt-2"
             >
               <MessageCircle className="w-4 h-4 mr-2" />
               WhatsApp Support
@@ -128,23 +158,35 @@ export function Footer() {
           </div>
         </div>
 
+        {/* Locations Strip */}
+        <div className="mt-8 pt-8 border-t border-gray-700">
+          <div className="flex flex-wrap gap-6 justify-center">
+            {locations.map((loc) => (
+              <div key={loc.city} className="flex items-center gap-2 text-sm text-gray-300">
+                <MapPin className="w-4 h-4 text-primary" />
+                <span>{loc.city} - {loc.address}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+
         {/* Newsletter Section */}
-        <div className="mt-8 pt-8 border-t border-slate-700">
+        <div className="mt-8 pt-8 border-t border-gray-700">
           <div className="max-w-md mx-auto text-center">
             <h4 className="text-lg font-semibold text-white mb-2">Stay Updated</h4>
-            <p className="text-sm text-slate-400 mb-4">
+            <p className="text-sm text-gray-300 mb-4">
               Subscribe to our newsletter for the latest products and industry news.
             </p>
             <form onSubmit={handleNewsletterSubmit} className="flex gap-2">
               <Input
                 type="email"
                 placeholder="Enter your email"
-                className="bg-slate-800 border-slate-600 text-white placeholder:text-slate-400 focus:border-blue-400"
+                className="bg-gray-800 border-gray-600 text-white placeholder:text-gray-400 focus:border-primary"
                 required
               />
               <Button
                 type="submit"
-                className="bg-blue-600 hover:bg-blue-700 px-6"
+                className="bg-primary text-white hover:bg-primary/90 px-6"
               >
                 <ArrowRight className="w-4 h-4" />
               </Button>
@@ -154,28 +196,28 @@ export function Footer() {
       </div>
 
       {/* Bottom Bar */}
-      <div className="border-t border-slate-700">
-        <div className="container mx-auto px-6 py-4">
+      <div className="border-t border-gray-700 bg-gray-800">
+        <div className="max-w-7xl mx-auto px-6 py-4">
           <div className="flex flex-col md:flex-row justify-between items-center gap-4">
-            <p className="text-sm text-slate-400">
-              © 2024 Saudi Horizon. All rights reserved.
+            <p className="text-sm text-gray-400">
+              © 2024 Saudi Horizon Co. All rights reserved.
             </p>
             <div className="flex flex-wrap gap-6 text-sm">
               <button
                 onClick={() => navigate('/privacy')}
-                className="text-slate-400 hover:text-blue-400 transition-colors duration-200"
+                className="text-gray-400 hover:text-primary transition-colors duration-200"
               >
                 Privacy Policy
               </button>
               <button
                 onClick={() => navigate('/terms')}
-                className="text-slate-400 hover:text-blue-400 transition-colors duration-200"
+                className="text-gray-400 hover:text-primary transition-colors duration-200"
               >
                 Terms of Service
               </button>
               <button
                 onClick={() => navigate('/contact')}
-                className="text-slate-400 hover:text-blue-400 transition-colors duration-200"
+                className="text-gray-400 hover:text-primary transition-colors duration-200"
               >
                 Contact Us
               </button>

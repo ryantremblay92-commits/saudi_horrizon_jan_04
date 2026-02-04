@@ -38,7 +38,7 @@ export const News: React.FC = () => {
   }, [toast]);
 
   return (
-    <div className="min-h-screen bg-background py-8">
+    <div className="min-h-screen bg-gray-900 text-white py-8">
       <div className="max-w-6xl mx-auto px-4">
         {/* Breadcrumb */}
         <Breadcrumb className="mb-8">
@@ -53,7 +53,7 @@ export const News: React.FC = () => {
           </BreadcrumbList>
         </Breadcrumb>
 
-        <h1 className="text-3xl font-bold mb-8">News & Trade Fairs</h1>
+        <h1 className="text-3xl font-bold mb-8 text-white">News & Trade Fairs</h1>
 
         <Tabs defaultValue="news" className="w-full">
           <TabsList className="grid w-full grid-cols-2">
@@ -77,7 +77,7 @@ export const News: React.FC = () => {
                     <div>
                       <Badge className="mb-3">{news[0].category}</Badge>
                       <h2 className="text-2xl font-bold mb-3">{news[0].title}</h2>
-                      <p className="text-muted-foreground mb-4">{news[0].excerpt}</p>
+                      <p className="text-gray-300 mb-4">{news[0].excerpt}</p>
                     </div>
                     <div className="flex items-center justify-between">
                       <span className="text-sm text-muted-foreground">

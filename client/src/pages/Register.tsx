@@ -40,7 +40,7 @@ export function Register() {
   // Show loading while checking auth strategy
   if (authStrategy === null || authStrategy === 'pythagora_oauth') {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-background to-secondary p-4">
+      <div className="min-h-screen flex items-center justify-center bg-gray-900 p-4">
         <Card className="w-full max-w-md">
           <CardContent className="flex items-center justify-center py-8">
             <div className="text-muted-foreground">Loading...</div>

@@ -4,13 +4,13 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from '@/components/ui/breadcrumb';
-import { Award, Globe, Users, TrendingUp, ArrowRight } from 'lucide-react';
+import { Award, Globe, Users, TrendingUp, ArrowRight, ShieldCheck, Truck, CreditCard, Handshake } from 'lucide-react';
 
 export const About: React.FC = () => {
   const navigate = useNavigate();
 
   return (
-    <div className="min-h-screen bg-background py-8">
+    <div className="min-h-screen bg-gray-900 text-white py-8">
       <div className="max-w-6xl mx-auto px-4">
         {/* Breadcrumb */}
         <Breadcrumb className="mb-8">
@@ -27,33 +27,34 @@ export const About: React.FC = () => {
 
         {/* Hero Section */}
         <div className="mb-12 space-y-6">
-          <h1 className="text-4xl font-bold">About Saudi Horizon</h1>
-          <p className="text-xl text-muted-foreground max-w-3xl">
-            Leading B2B marketplace for construction machinery spare parts and equipment,
-            serving thousands of customers across 50+ countries.
+          <h1 className="text-4xl font-bold text-white">Saudi Horizon Co.</h1>
+          <p className="text-xl text-yellow-500 font-semibold">شركة الأفق السعودية</p>
+          <p className="text-xl text-gray-300 max-w-3xl">
+            Your trusted partner for all heavy equipment spare parts.
+            Specializing in engine, turbocharger, electrical, transmission, and axle parts.
           </p>
         </div>
 
         {/* Company Overview */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12 mb-12">
           <div className="space-y-4">
-            <h2 className="text-2xl font-bold">Our Story</h2>
-            <p className="text-muted-foreground">
-              Founded in 1999, Saudi Horizon has been a trusted partner for construction
-              companies, equipment dealers, and maintenance contractors worldwide. We
-              started with a simple mission: to make quality spare parts and machinery
-              accessible to everyone in the construction industry.
+            <h2 className="text-2xl font-bold text-white">Our Story</h2>
+            <p className="text-gray-300">
+              Founded with a vision to serve the heavy equipment industry, Saudi Horizon Co.
+              has become a leading supplier of high-quality spare parts for construction machinery.
+              We specialize in providing genuine parts for major brands including Caterpillar, JCB,
+              Perkins, Cummins, and more.
             </p>
-            <p className="text-muted-foreground">
-              Today, we operate one of the largest online catalogs of construction
-              equipment spare parts, with over 10,000 products from leading manufacturers
-              like CAT, Komatsu, Volvo, Hitachi, and JCB.
+            <p className="text-gray-300">
+              Our business focuses on wholesale and B2B sales, offering credit account facilities
+              to our valued customers. We understand the critical nature of keeping heavy equipment
+              running, which is why we maintain a comprehensive inventory of parts.
             </p>
           </div>
-          <div className="bg-gradient-to-br from-primary/20 to-accent/20 rounded-lg h-96 overflow-hidden">
+          <div className="bg-gradient-to-br from-yellow-500/20 to-gray-800/50 rounded-lg h-96 overflow-hidden">
             <img
               src="https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?w=600&h=600&fit=crop"
-              alt="Company"
+              alt="Heavy Equipment Parts"
               className="w-full h-full object-cover"
             />
           </div>
@@ -61,32 +62,35 @@ export const About: React.FC = () => {
 
         {/* Mission & Values */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
-          <Card>
+          <Card className="bg-gray-800 border-gray-700">
             <CardHeader>
-              <CardTitle>Our Mission</CardTitle>
+              <CardTitle className="text-white">Our Mission</CardTitle>
             </CardHeader>
             <CardContent>
-              <p className="text-muted-foreground">
-                To provide a seamless, transparent, and reliable B2B marketplace that
-                connects construction equipment buyers with quality spare parts and
-                machinery, enabling businesses to operate efficiently and profitably.
+              <p className="text-gray-300">
+                To provide quality heavy equipment spare parts with excellent service,
+                supporting our customers' operations with reliable solutions and competitive pricing.
+                We strive to be the preferred choice for construction companies and equipment dealers.
               </p>
             </CardContent>
           </Card>
 
-          <Card>
+          <Card className="bg-gray-800 border-gray-700">
             <CardHeader>
-              <CardTitle>Our Values</CardTitle>
+              <CardTitle className="text-white">Our Values</CardTitle>
             </CardHeader>
             <CardContent className="space-y-2">
-              <p className="text-muted-foreground">
-                <strong>Quality:</strong> Only genuine, certified products
+              <p className="text-gray-300">
+                <strong className="text-yellow-500">Quality:</strong> Only genuine and certified products
               </p>
-              <p className="text-muted-foreground">
-                <strong>Reliability:</strong> Consistent service and support
+              <p className="text-gray-300">
+                <strong className="text-yellow-500">Reliability:</strong> Consistent supply and on-time delivery
               </p>
-              <p className="text-muted-foreground">
-                <strong>Transparency:</strong> Clear pricing and honest communication
+              <p className="text-gray-300">
+                <strong className="text-yellow-500">Trust:</strong> Transparent dealings and honest pricing
+              </p>
+              <p className="text-gray-300">
+                <strong className="text-yellow-500">Customer Focus:</strong> Dedicated support for B2B clients
               </p>
             </CardContent>
           </Card>
@@ -96,48 +100,65 @@ export const About: React.FC = () => {
         <div className="mb-12">
           <h2 className="text-2xl font-bold mb-8">Why Choose Us</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            <Card>
+            <Card className="bg-gray-800 border-gray-700">
               <CardContent className="pt-6 text-center space-y-3">
-                <Award className="w-12 h-12 text-primary mx-auto" />
-                <h3 className="font-semibold">25+ Years</h3>
-                <p className="text-sm text-muted-foreground">Industry experience</p>
+                <Award className="w-12 h-12 text-yellow-500 mx-auto" />
+                <h3 className="font-semibold text-white">15+ Years</h3>
+                <p className="text-sm text-gray-400">Industry experience</p>
               </CardContent>
             </Card>
 
-            <Card>
+            <Card className="bg-gray-800 border-gray-700">
               <CardContent className="pt-6 text-center space-y-3">
-                <Users className="w-12 h-12 text-primary mx-auto" />
-                <h3 className="font-semibold">5000+ Customers</h3>
-                <p className="text-sm text-muted-foreground">Worldwide</p>
+                <Users className="w-12 h-12 text-yellow-500 mx-auto" />
+                <h3 className="font-semibold text-white">1000+ Customers</h3>
+                <p className="text-sm text-gray-400">Satisfied clients</p>
               </CardContent>
             </Card>
 
-            <Card>
+            <Card className="bg-gray-800 border-gray-700">
               <CardContent className="pt-6 text-center space-y-3">
-                <Globe className="w-12 h-12 text-primary mx-auto" />
-                <h3 className="font-semibold">50+ Countries</h3>
-                <p className="text-sm text-muted-foreground">Global reach</p>
+                <ShieldCheck className="w-12 h-12 text-yellow-500 mx-auto" />
+                <h3 className="font-semibold text-white">5+ Major Brands</h3>
+                <p className="text-sm text-gray-400">Authorized dealer network</p>
               </CardContent>
             </Card>
 
-            <Card>
+            <Card className="bg-gray-800 border-gray-700">
               <CardContent className="pt-6 text-center space-y-3">
-                <TrendingUp className="w-12 h-12 text-primary mx-auto" />
-                <h3 className="font-semibold">10K+ Products</h3>
-                <p className="text-sm text-muted-foreground">Available</p>
+                <Truck className="w-12 h-12 text-yellow-500 mx-auto" />
+                <h3 className="font-semibold text-white">5000+ Parts</h3>
+                <p className="text-sm text-gray-400">In inventory</p>
               </CardContent>
             </Card>
           </div>
         </div>
 
+        {/* Products & Services */}
+        <div className="mb-12">
+          <h2 className="text-2xl font-bold mb-8">Our Products & Services</h2>
+          <p className="text-gray-400 mb-6">
+            We offer a comprehensive range of heavy equipment spare parts for all major brands.
+            Browse our full catalog to find the parts you need.
+          </p>
+          <Button
+            onClick={() => navigate('/products')}
+            className="bg-primary hover:bg-primary/90 text-white"
+          >
+            Browse All Products
+          </Button>
+        </div>
+
         {/* Certifications */}
         <div className="mb-12">
-          <h2 className="text-2xl font-bold mb-8">Certifications & Accreditations</h2>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-            {['ISO 9001', 'ISO 14001', 'CE Certified', 'RoHS Compliant'].map((cert) => (
-              <Card key={cert}>
+          <h2 className="text-2xl font-bold mb-8">Our Partners & Brands</h2>
+          <div className="grid grid-cols-2 md:grid-cols-5 gap-6">
+            {['CATERPILLAR', 'JCB', 'PERKINS', 'CUMMINS', 'KMP'].map((brand) => (
+              <Card key={brand} className="bg-gray-800 border-gray-700">
                 <CardContent className="pt-6 text-center">
-                  <Badge>{cert}</Badge>
+                  <Badge className="bg-yellow-500/20 text-yellow-500 border-yellow-500/30">
+                    {brand}
+                  </Badge>
                 </CardContent>
               </Card>
             ))}
@@ -145,23 +166,25 @@ export const About: React.FC = () => {
         </div>
 
         {/* CTA Section */}
-        <div className="bg-gradient-to-r from-primary to-accent text-primary-foreground rounded-lg p-12 text-center space-y-6">
-          <h2 className="text-3xl font-bold">Ready to Get Started?</h2>
-          <p className="text-lg text-primary-foreground/80 max-w-2xl mx-auto">
-            Join thousands of satisfied customers who trust Saudi Horizon for their
-            construction equipment needs.
+        <div className="bg-gradient-to-r from-gray-800 to-gray-900 border border-yellow-500/30 rounded-lg p-12 text-center space-y-6">
+          <h2 className="text-3xl font-bold text-white">Ready to Get Started?</h2>
+          <p className="text-lg text-gray-300 max-w-2xl mx-auto">
+            Contact us today for competitive wholesale pricing and credit account facilities.
+            We serve businesses across Saudi Arabia and the region.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Button
-              variant="secondary"
+              variant="default"
               onClick={() => navigate('/products')}
+              className="bg-yellow-500 hover:bg-yellow-600 text-gray-900 font-bold"
             >
-              Browse Products
+              Browse Parts
               <ArrowRight className="w-4 h-4 ml-2" />
             </Button>
             <Button
               variant="outline"
               onClick={() => navigate('/contact')}
+              className="border-yellow-500 text-yellow-500 hover:bg-yellow-500 hover:text-gray-900"
             >
               Contact Sales
             </Button>
